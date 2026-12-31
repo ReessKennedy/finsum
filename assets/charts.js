@@ -3,6 +3,8 @@ document.title='Key Economic Measures (1921-Present)';
 document.querySelector('.report-heading h2').innerHTML='<span class="title-main">Key Economic Measures</span> <span class="title-period">(1921-Present)</span>';
 setupThemeSettings();
 setupChartInfo();
+const heatmapOption=document.createElement('option');heatmapOption.value='heatmap';heatmapOption.textContent='Annual percentage heatmap';document.getElementById('chart-view').append(heatmapOption);
+const heatmapHelp=document.createElement('p');heatmapHelp.textContent='The heatmap compares selected measures across years. Green indicates positive percentages, red negative percentages, and a neutral cell means zero. Hatched cells mean missing data. Color intensity uses the same scale for every measure and saturates at ±50% to keep outliers from washing out the rest. Hover, focus, or tap a cell for its exact percentage. These are the exported measures and may use different return conventions.';document.getElementById('chart-info-dialog').append(heatmapHelp);
 const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jones:'Dow Jones',ft_wilshire_5000:'WSHIRE 5000',msci_eafe:'MSCI EAFE',us_10_year_treasury:'US 10-year',btc:'Bitcoin',Gold:'Gold',dxy:'DXY',us_reits:'US REITs',eth:'Ethereum',xrp:'XRP',copper:'Copper',silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'Energy Equities',us_technology:'Technology',us_healthcare:'Healthcare',us_financials:'Financials',us_materials:'Materials',us_communication_services:'Communication',us_consumer_discretionary:'Cons Dis',us_consumer_staples:'Cons Staples',us_utilities:'Utilities',us_industrials:'Industrials'};
 function setupChartColumns(){const controls=document.querySelector('.chart-controls');if(!controls||document.getElementById('chart-columns'))return;const label=document.createElement('label');label.id='chart-columns-label';label.textContent='Charts per row ';const select=document.createElement('select');select.id='chart-columns';for(const value of [1,2,3,4]){const option=document.createElement('option');option.value=value;option.textContent=value;if(value===2)option.selected=true;select.append(option);}label.append(select);controls.append(label);}
 const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
@@ -69,14 +71,34 @@ function renderGrowth(selected,filtered,start,end){
  const summary=document.createElement('section');summary.className='growth-summary';const summaryHeading=document.createElement('h4');summaryHeading.className='growth-summary-title';summaryHeading.textContent='Growth summary';summary.append(summaryHeading);const tableWrap=document.createElement('div');tableWrap.className='growth-table-wrap';const table=document.createElement('table');table.className='growth-table';table.innerHTML='<thead><tr><th scope="col">Measure</th><th scope="col">Initial investment</th><th scope="col">Start year</th><th scope="col">End year</th><th scope="col">Value at end</th><th scope="col">Annualized return</th></tr></thead>';
  const body=document.createElement('tbody');for(const item of series){const firstIndex=item.points.findIndex(Boolean),firstPoint=firstIndex<0?null:item.points[firstIndex],endPoint=[...item.points].reverse().find(point=>point&&point.year===end),actualStart=firstPoint?.year??null,complete=actualStart!==null&&item.points.slice(firstIndex).every(Boolean)&&endPoint?.year===end,annualized=complete&&endPoint.amount>0?Math.pow(endPoint.amount/100,1/(end-actualStart+1))-1:null;const row=document.createElement('tr');const values=[item.name,'$100',actualStart===null?'—':String(actualStart),String(end),endPoint?`$${format(endPoint.amount)}`:'—',annualized===null?'—':`${annualized>0?'+':''}${format(annualized*100)}%`];for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}body.append(row);}table.append(body);tableWrap.append(table);summary.append(tableWrap);$('charts').append(summary);
 }
+function renderHeatmap(selected,start,end){
+ const section=document.createElement('section');section.className='heatmap-section';
+ const heading=document.createElement('h3');heading.textContent=`Annual percentage heatmap · ${start}–${end}`;section.append(heading);
+ const legend=document.createElement('div');legend.className='heatmap-legend';
+ for(const [label,color] of [['−50% or less','#b94a53'],['0%','#edf0f3'],['+50% or more','#258060']]){const item=document.createElement('span'),swatch=document.createElement('i');swatch.style.background=color;item.append(swatch,document.createTextNode(label));legend.append(item);}
+ const missing=document.createElement('span');missing.innerHTML='<i class="heatmap-missing"></i>Missing';legend.append(missing);section.append(legend);
+ const wrap=document.createElement('div');wrap.className='heatmap-scroll';wrap.tabIndex=0;wrap.setAttribute('aria-label','Annual percentage heatmap, scroll horizontally for more years');
+ const table=document.createElement('table');table.className='heatmap-table';table.setAttribute('aria-label',heading.textContent);const thead=document.createElement('thead'),header=document.createElement('tr'),corner=document.createElement('th');corner.textContent='Measure';corner.scope='col';header.append(corner);
+ for(let year=start;year<=end;year++){const th=document.createElement('th');th.scope='col';th.textContent=year;header.append(th);}thead.append(header);table.append(thead);
+ const byYear=new Map(rows.map(row=>[Number(row.title),row])),body=document.createElement('tbody');
+ for(const key of selected){const tr=document.createElement('tr'),label=document.createElement('th');label.scope='row';label.textContent=names[key]||key.replaceAll('_',' ');tr.append(label);
+  for(let year=start;year<=end;year++){const value=byYear.get(year)?.[key],valid=typeof value==='number'&&Number.isFinite(value),td=document.createElement('td'),cell=document.createElement('button');cell.type='button';cell.className='heatmap-cell';
+   const text=`${label.textContent} · ${year}: ${valid?`${value>0?'+':''}${format(value)}%`:'No data'}`;cell.setAttribute('aria-label',text);
+   if(valid){const strength=Math.min(Math.abs(value)/50,1),base=[237,240,243],target=value<0?[185,74,83]:[37,128,96];cell.style.backgroundColor=`rgb(${base.map((v,i)=>Math.round(v+(target[i]-v)*strength)).join(',')})`;if(value===0){cell.textContent='0';cell.style.color='#536779';}}
+   else{cell.classList.add('heatmap-missing');cell.textContent='—';}
+   bindTooltip(cell,text,valid&&value!==0?(value<0?'negative':'positive'):'');cell.addEventListener('click',()=>{const box=cell.getBoundingClientRect();showTooltip(cell,text,box.left,box.top,valid&&value!==0?(value<0?'negative':'positive'):'');});td.append(cell);tr.append(td);
+  }body.append(tr);
+ }table.append(body);wrap.append(table);wrap.addEventListener('scroll',hideTooltip);section.append(wrap);$('charts').append(section);
+}
 function render(){
  hideTooltip();
  updateSelectAll();
  updateUrl();
- const view=$('chart-view').value,comparison=view==='comparison',growth=view==='growth';
- document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison||(growth&&!node.classList.contains('growth-control')));
+ const view=$('chart-view').value,comparison=view==='comparison',growth=view==='growth',heatmap=view==='heatmap';
+ document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison||((growth||heatmap)&&!node.classList.contains('growth-control')));
  document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
- $('chart-columns-label').hidden=comparison||growth;
+ $('chart-columns-label').hidden=comparison||growth||heatmap;
+ $('charts').classList.toggle('heatmap-mode',heatmap);
  $('charts').classList.toggle('comparison-mode',comparison);
  $('charts').classList.toggle('growth-mode',growth);
  $('charts').style.setProperty('--chart-columns',$('chart-columns').value);
@@ -88,6 +110,7 @@ function render(){
  if(comparison){renderComparison(selected);return;}
  if(start>end){$('message').textContent='Choose a starting year no later than the ending year.';return;}
  if(growth){renderGrowth(selected,filtered,start,end);return;}
+ if(heatmap){renderHeatmap(selected,start,end);return;}
  const all=filtered.flatMap(r=>selected.map(k=>r[k]).filter(v=>typeof v==='number'&&Number.isFinite(v)));
  const bounds=values=>{let min=Math.min(0,...values),max=Math.max(0,...values);if(min===max){min=-1;max=1;}return [min,max];};
  const shared=bounds(all);
