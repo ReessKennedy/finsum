@@ -41,14 +41,14 @@ function createGroupHeading(group, members, visible, onChange) {
 
 function setupThemeSettings() {
   const link = document.getElementById('flat-theme');
-  const heading = document.querySelector('.report-heading');
-  if (!link || !heading || document.getElementById('theme-settings')) return;
+  const actions = document.querySelector('.actions');
+  if (!link || !actions || document.getElementById('theme-settings')) return;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'theme-settings-button';
   button.setAttribute('aria-label', 'Report appearance settings');
-  button.textContent = '⚙';
-  heading.append(button);
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
+  actions.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
   dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-choice"><option value="cards">Cards</option><option value="flat">Divider</option></select></label>';
