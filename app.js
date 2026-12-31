@@ -55,16 +55,16 @@ function render() {
   $('table-body').replaceChildren(fragment);
 }
 function scheduleSave() { clearTimeout(saveTimer); $('save-status').textContent = 'Saving…'; saveTimer = setTimeout(save, 250); }
-async function save() { try { const response = await fetch('settings.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visibleColumns:keys.filter(k => visible.has(k))})}); if (!response.ok) throw new Error(); $('save-status').textContent = 'Column selection saved.'; } catch { $('save-status').textContent = 'Could not save column selection.'; } }
+async function save() { try { const response = await fetch('../settings.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visibleColumns:keys.filter(k => visible.has(k))})}); if (!response.ok) throw new Error(); $('save-status').textContent = 'Column selection saved.'; } catch { $('save-status').textContent = 'Could not save column selection.'; } }
 $('close-dialog').addEventListener('click', () => $('metric-dialog').close());
 $('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
 $('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
 (async () => { try {
-  const response = await fetch('yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
+  const response = await fetch('../yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
   const data = await response.json(); if (!Array.isArray(data)) throw new Error('The JSON must contain an array of yearly records.');
   rows = data.filter(r => r && /^\d{4}$/.test(String(r.title))).sort((a,b) => Number(b.title)-Number(a.title));
   keys = [...new Set(rows.flatMap(row => Object.keys(row).filter(k => k !== 'title')))];
   visible = new Set(keys);
-  try { const settings = await fetch('settings.php', {cache:'no-store'}); if (settings.ok) { const saved = await settings.json(); if (Array.isArray(saved.visibleColumns)) visible = new Set(saved.visibleColumns.filter(k => keys.includes(k))); } } catch { $('save-status').textContent = 'Could not load saved settings.'; }
+  try { const settings = await fetch('../settings.php', {cache:'no-store'}); if (settings.ok) { const saved = await settings.json(); if (Array.isArray(saved.visibleColumns)) visible = new Set(saved.visibleColumns.filter(k => keys.includes(k))); } } catch { $('save-status').textContent = 'Could not load saved settings.'; }
   render();
 } catch (error) { $('message').textContent = `Unable to load report: ${error.message}`; } })();
