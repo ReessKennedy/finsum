@@ -20,6 +20,7 @@
 .chart-controls [hidden]{display:none}
 .chart-share-button{margin-left:auto;padding:5px 9px;align-self:center}
 .charts.comparison-mode{display:block}
+.charts.growth-mode{display:block}
 .comparison-chart{padding:12px 16px 18px;border:1px solid #e5eaf0;border-radius:7px}
 .comparison-chart h3{margin:0 0 12px;font-size:14px;color:#34465a}
 .comparison-row{display:grid;grid-template-columns:minmax(110px,165px) minmax(0,1fr) 78px 22px;align-items:center;gap:12px;min-height:31px;font-size:12px;font-variant-numeric:tabular-nums}
