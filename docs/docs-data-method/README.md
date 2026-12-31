@@ -33,7 +33,7 @@ The reports display values from the JSON as supplied. They **do not** calculate 
 
 The table sorts years from newest to oldest, displays missing values as a dash, and marks positive and negative numbers with arrows. The chart displays annual values as bars. Its signed logarithmic spacing helps reveal small and large changes together, but bar lengths are not proportional to the original values in that mode. Choose linear spacing for proportional bar lengths, and choose a shared vertical scale when comparing magnitudes across charts.
 
-Both reports read `yearly-performance/yearly-data.json` when the page loads. Refresh the page after updating the file. New metrics are discovered automatically; their sidebar grouping can be configured in `yearly-performance/groups.js`. The reporting code does not validate the methodology or the meaning of each imported value.
+Both reports read the root-level `yearly-data.json` when the page loads. Refresh the page after updating the file. New metrics are discovered automatically; their sidebar grouping can be configured in the root-level `groups.js`. The reporting code does not validate the methodology or the meaning of each imported value.
 
 ## Source record to maintain
 
