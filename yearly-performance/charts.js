@@ -1,7 +1,7 @@
 'use strict';
 document.title='Key Economic Measures (1921-Present)';
 document.querySelector('.report-heading h2').innerHTML='<span class="title-main">Key Economic Measures</span> <span class="title-period">(1921-Present)</span>';
-const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jones:'Dow Jones',ft_wilshire_5000:'WSHIRE 5000',msci_eafe:'MSCI EAFE',us_10_year_treasury:'US 10-year',btc:'Bitcoin',Gold:'Gold',dxy:'DXY',us_reits:'US REITs',eth:'Ethereum',xrp:'XRP',copper:'Copper',silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'Energy Equities',us_technology:'Technology',us_healthcare:'Healthcare',us_financials:'Financials',us_materials:'Materials',us_communication_services:'Commun Services',us_consumer_discretionary:'Cons Dis',us_consumer_staples:'Cons Staples',us_utilities:'Utilities',us_industrials:'Industrials'};
+const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jones:'Dow Jones',ft_wilshire_5000:'WSHIRE 5000',msci_eafe:'MSCI EAFE',us_10_year_treasury:'US 10-year',btc:'Bitcoin',Gold:'Gold',dxy:'DXY',us_reits:'US REITs',eth:'Ethereum',xrp:'XRP',copper:'Copper',silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'Energy Equities',us_technology:'Technology',us_healthcare:'Healthcare',us_financials:'Financials',us_materials:'Materials',us_communication_services:'Communication',us_consumer_discretionary:'Cons Dis',us_consumer_staples:'Cons Staples',us_utilities:'Utilities',us_industrials:'Industrials'};
 const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
 let rows=[], keys=[], visible=new Set(), timer;
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);

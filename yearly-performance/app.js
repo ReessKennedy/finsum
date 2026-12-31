@@ -19,7 +19,7 @@ const descriptions = {
   silver: 'Silver is a precious metal used both as an investment and in industrial applications, including electronics and solar panels.',
   dxy: 'The US Dollar Index (DXY) measures the value of the US dollar against a basket of major foreign currencies. The euro has the largest weight in the basket.'
 };
-const shortNames = {ft_wilshire_5000:'WSHIRE 5000', russell_2000:'Russ 2000', us_10_year_treasury:'US 10-year', dxy:'DXY', us_energy_equities:'Energy Equities', us_technology:'Technology', us_healthcare:'Healthcare', us_financials:'Financials', us_materials:'Materials', us_communication_services:'Commun Services', us_consumer_discretionary:'Cons Dis', us_consumer_staples:'Cons Staples', us_utilities:'Utilities', us_industrials:'Industrials'};
+const shortNames = {ft_wilshire_5000:'WSHIRE 5000', russell_2000:'Russ 2000', us_10_year_treasury:'US 10-year', dxy:'DXY', us_energy_equities:'Energy Equities', us_technology:'Technology', us_healthcare:'Healthcare', us_financials:'Financials', us_materials:'Materials', us_communication_services:'Communication', us_consumer_discretionary:'Cons Dis', us_consumer_staples:'Cons Staples', us_utilities:'Utilities', us_industrials:'Industrials'};
 const $ = id => document.getElementById(id);
 let rows = [], keys = [], visible = new Set(), saveTimer;
 // Triangle icons adapted from Lucide (ISC license): https://lucide.dev/license
