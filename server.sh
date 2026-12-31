@@ -21,9 +21,9 @@ start() {
   if ! kill -0 "$PID" 2>/dev/null; then echo 'Server failed to start; see .server.log.' >&2; return 1; fi
   printf '%s %s\n' "$PID" "$PORT" > "$STATE"
   status
-  echo "Yearly performance: http://127.0.0.1:$PORT/yearly-performance/"
+  echo "Yearly performance: http://127.0.0.1:$PORT/reports/yearly/"
   echo "All-time views: http://127.0.0.1:$PORT/all-time-views/Stocks.html"
-  if command -v open >/dev/null 2>&1; then open "http://127.0.0.1:$PORT/yearly-performance/"; fi
+  if command -v open >/dev/null 2>&1; then open "http://127.0.0.1:$PORT/reports/yearly/table/"; fi
 }
 stop() {
   if valid_server; then kill "$PID" && echo 'Server stopped.'; else echo 'Server is not running.'; fi
