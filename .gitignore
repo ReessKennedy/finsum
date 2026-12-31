@@ -1,0 +1,5 @@
+# Local server process state and logs
+/.server-state
+/.server.log
+/yearly-performance/.server-state
+/yearly-performance/.server.log
