@@ -10,7 +10,7 @@ setupChartColumns();
 const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='chart-share-button';shareButton.textContent='Copy link';shareButton.title='Copy a link to this chart view';
 shareButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);shareButton.textContent='Copied!';setTimeout(()=>shareButton.textContent='Copy link',1800);}catch{shareButton.textContent='Copy from address bar';setTimeout(()=>shareButton.textContent='Copy link',2500);}});
 document.querySelector('.chart-controls').append(shareButton);
-let rows=[], keys=[], visible=new Set(), timer;
+let rows=[], keys=[], visible=new Set();
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 const tooltip=document.createElement('div');tooltip.className='chart-tooltip';tooltip.hidden=true;document.body.append(tooltip);
 function showTooltip(rect,text,x,y,tone){tooltip.textContent=text;tooltip.className=`chart-tooltip ${tone}`;tooltip.hidden=false;const box=tooltip.getBoundingClientRect();tooltip.style.left=`${Math.max(8,Math.min(window.innerWidth-box.width-8,x+12))}px`;tooltip.style.top=`${Math.max(8,y-box.height-10)}px`;}
@@ -29,7 +29,7 @@ function updateUrl(){
  history.replaceState(null,'',url);
 }
 function el(tag,attrs={}) {const node=document.createElementNS(svgNS,tag); for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v)); return node;}
-function save(){clearTimeout(timer); $('save-status').textContent='Saving…'; timer=setTimeout(async()=>{try{const r=await fetch('../../../settings.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visibleColumns:keys.filter(k=>visible.has(k))})}); if(!r.ok) throw Error(); $('save-status').textContent='Column selection saved.';}catch{$('save-status').textContent='Could not save column selection.';}},250);}
+function save(){try{reportSettings.set('visibleColumns',keys.filter(k=>visible.has(k)));$('save-status').textContent='Column selection saved.';}catch{$('save-status').textContent='Could not save column selection.';}}
 function renderComparison(selected){
  const year=Number($('comparison-year').value), row=rows.find(r=>Number(r.title)===year);
  if(!row){$('message').textContent='No data for this year.';return;}
@@ -108,5 +108,5 @@ function render(){
  }
 }
 $('select-all').addEventListener('change',event=>{visible=event.target.checked?new Set(keys):new Set();render();save();});for(const id of ['chart-view','comparison-year','from-year','to-year','scale','spacing','chart-columns'])$(id).addEventListener('change',render);
-(async()=>{try{const response=await fetch('../../../data/yearly-data.json',{cache:'no-store'});if(!response.ok)throw Error('Could not load yearly data.');const data=await response.json();if(!Array.isArray(data))throw Error('Invalid data format.');rows=data.filter(r=>r&&/^\d{4}$/.test(String(r.title))).sort((a,b)=>Number(a.title)-Number(b.title));if(!rows.length)throw Error('No yearly records found.');keys=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>k!=='title')))];visible=new Set(keys);try{const r=await fetch('../../../settings.php',{cache:'no-store'});if(r.ok){const settings=await r.json();if(Array.isArray(settings.visibleColumns))visible=new Set(settings.visibleColumns.filter(k=>keys.includes(k)));}}catch{$('save-status').textContent='Could not load saved settings.';}
+(async()=>{try{const response=await fetch('../../../data/yearly-data.json',{cache:'no-store'});if(!response.ok)throw Error('Could not load yearly data.');const data=await response.json();if(!Array.isArray(data))throw Error('Invalid data format.');rows=data.filter(r=>r&&/^\d{4}$/.test(String(r.title))).sort((a,b)=>Number(a.title)-Number(b.title));if(!rows.length)throw Error('No yearly records found.');keys=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>k!=='title')))];visible=new Set(keys);try{const saved=reportSettings.get('visibleColumns');if(Array.isArray(saved))visible=new Set(saved.filter(k=>keys.includes(k)));}catch{$('save-status').textContent='Could not load saved settings.';}
  const years=[...new Set(rows.map(r=>Number(r.title)))];for(const id of ['from-year','to-year','comparison-year'])for(const year of years){const opt=document.createElement('option');opt.value=year;opt.textContent=year;$(id).append(opt);}$('from-year').value=years[0];$('to-year').value=years[years.length-1];$('comparison-year').value=years[years.length-1];applyUrlState();render();}catch(e){$('message').textContent=`Unable to load charts: ${e.message}`;}})();

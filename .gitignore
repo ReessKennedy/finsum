@@ -9,3 +9,6 @@
 
 # SVG drafts awaiting review
 /assets/svg/
+
+# Legacy server-side report preferences (kept locally if present)
+/data/.report-settings.json

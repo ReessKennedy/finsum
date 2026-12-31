@@ -22,7 +22,7 @@ const descriptions = {
 };
 const shortNames = {ft_wilshire_5000:'WSHIRE 5000', russell_2000:'Russ 2000', us_10_year_treasury:'US 10-year', dxy:'DXY', us_energy_equities:'Energy Equities', us_technology:'Technology', us_healthcare:'Healthcare', us_financials:'Financials', us_materials:'Materials', us_communication_services:'Communication', us_consumer_discretionary:'Cons Dis', us_consumer_staples:'Cons Staples', us_utilities:'Utilities', us_industrials:'Industrials'};
 const $ = id => document.getElementById(id);
-let rows = [], keys = [], visible = new Set(), saveTimer;
+let rows = [], keys = [], visible = new Set();
 // Triangle icons adapted from Lucide (ISC license): https://lucide.dev/license
 const icon = direction => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${direction === 'up' ? 'M12 3 2 21h20L12 3z' : 'M12 21 2 3h20L12 21z'}"/></svg>`;
 function render() {
@@ -54,8 +54,10 @@ function render() {
   }
   $('table-body').replaceChildren(fragment);
 }
-function scheduleSave() { clearTimeout(saveTimer); $('save-status').textContent = 'Saving…'; saveTimer = setTimeout(save, 250); }
-async function save() { try { const response = await fetch('../../../settings.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visibleColumns:keys.filter(k => visible.has(k))})}); if (!response.ok) throw new Error(); $('save-status').textContent = 'Column selection saved.'; } catch { $('save-status').textContent = 'Could not save column selection.'; } }
+function scheduleSave() {
+  try { reportSettings.set('visibleColumns', keys.filter(k => visible.has(k))); $('save-status').textContent = 'Column selection saved.'; }
+  catch { $('save-status').textContent = 'Could not save column selection.'; }
+}
 $('close-dialog').addEventListener('click', () => $('metric-dialog').close());
 $('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
 $('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
@@ -65,6 +67,6 @@ $('select-all').addEventListener('change', event => { visible = event.target.che
   rows = data.filter(r => r && /^\d{4}$/.test(String(r.title))).sort((a,b) => Number(b.title)-Number(a.title));
   keys = [...new Set(rows.flatMap(row => Object.keys(row).filter(k => k !== 'title')))];
   visible = new Set(keys);
-  try { const settings = await fetch('../../../settings.php', {cache:'no-store'}); if (settings.ok) { const saved = await settings.json(); if (Array.isArray(saved.visibleColumns)) visible = new Set(saved.visibleColumns.filter(k => keys.includes(k))); } } catch { $('save-status').textContent = 'Could not load saved settings.'; }
+  try { const saved = reportSettings.get('visibleColumns'); if (Array.isArray(saved)) visible = new Set(saved.filter(k => keys.includes(k))); } catch { $('save-status').textContent = 'Could not load saved settings.'; }
   render();
 } catch (error) { $('message').textContent = `Unable to load report: ${error.message}`; } })();
