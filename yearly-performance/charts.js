@@ -67,17 +67,17 @@ function render(){
  const shared=bounds(all);
  for(const key of selected){
   const values=filtered.map(r=>r[key]).filter(v=>typeof v==='number'&&Number.isFinite(v));
-  const card=document.createElement('article');card.className='chart-card';const heading=document.createElement('h3');heading.textContent=names[key]||key.replaceAll('_',' ');card.append(heading);
+  const card=document.createElement('article');card.className='chart-card';const heading=document.createElement('h3');heading.append(document.createTextNode(names[key]||key.replaceAll('_',' ')));const range=document.createElement('span');range.className='chart-range';range.textContent=`${start}–${end}`;heading.append(range);card.append(heading);
   if(!values.length){const p=document.createElement('p');p.className='chart-empty';p.textContent='No data for this period.';card.append(p);$('charts').append(card);continue;}
   const [min,max]=$('scale').value==='shared'?shared:bounds(values), width=900,height=180,left=65,right=12,top=15,bottom=27,plotW=width-left-right,plotH=height-top-bottom;
   const transform = $('spacing').value === 'log' ? v => Math.sign(v) * Math.log1p(Math.abs(v)) : v => v;
   const scaledMin=transform(min), scaledMax=transform(max);
   const y=v=>top+(scaledMax-transform(v))/(scaledMax-scaledMin)*plotH, zero=y(0);
   const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`${names[key]||key}: annual figures from ${start} to ${end}`});
-  for(const [val,pos] of [[max,top],[0,zero],[min,top+plotH]]) {if(val===0&&(zero===top||zero===top+plotH))continue;const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:val===0?'#96a6b5':'#e9eef3','stroke-width':val===0?1.2:1});svg.append(line);const t=el('text',{x:left-8,y:Math.max(10,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});t.textContent=format(val);svg.append(t);}
+  for(const [val,pos] of [[max,top],[0,zero],[min,top+plotH]]) {if(val===0&&(zero===top||zero===top+plotH))continue;const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:val===0?'#647b8d':'#e1e7ed','stroke-width':val===0?1.8:1});svg.append(line);const t=el('text',{x:left-8,y:Math.max(10,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});t.textContent=`${format(val)}%`;svg.append(t);}
   const span=end-start+1,step=plotW/span, barWidth=Math.max(1,step*.72);
   for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value))continue;const x=left+(Number(row.title)-start)*step+(step-barWidth)/2, pos=y(value);const rect=el('rect',{x,y:Math.min(pos,zero),width:barWidth,height:Math.max(1,Math.abs(pos-zero)),fill:value<0?'#c66068':'#27946f',tabindex:'0','aria-label':`${row.title}: ${format(value)}`});const title=el('title');title.textContent=`${row.title}: ${format(value)}`;rect.append(title);svg.append(rect);}
-  for(const [year,anchor] of [[start,'start'],[end,'end']]){const t=el('text',{x:year===start?left:width-right,y:height-5,'text-anchor':anchor,class:'axis-label'});t.textContent=year;svg.append(t);}
+  const tickCount=Math.min(6,span), tickStep=(span-1)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),x=left+(year-start)*step;const t=el('text',{x,y:height-5,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});t.textContent=year;svg.append(t);}
   card.append(svg);$('charts').append(card);
  }
 }
