@@ -1,0 +1,67 @@
+'use strict';
+const names = {s_and_p:'S&P 500', nasdaq:'Nasdaq', russell_2000:'Russell 2000', dow_jones:'Dow Jones', ft_wilshire_5000:'FT Wilshire 5000', msci_eafe:'MSCI EAFE', us_10_year_treasury:'US 10-year Treasury', btc:'Bitcoin', Gold:'Gold', dxy:'US Dollar Index', us_reits:'US REITs', eth:'Ethereum', xrp:'XRP', copper:'Copper', silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'US Energy Equities',us_technology:'US Technology',us_healthcare:'US Healthcare',us_financials:'US Financials',us_materials:'US Materials',us_communication_services:'US Communication Services',us_consumer_discretionary:'US Consumer Discretionary',us_consumer_staples:'US Consumer Staples',us_utilities:'US Utilities',us_industrials:'US Industrials'};
+const descriptions = {
+  s_and_p: 'The S&P 500 is an index of large publicly traded US companies. It is commonly used as a broad measure of US large-company stock performance.',
+  nasdaq: 'The Nasdaq is a stock-market index associated with companies listed on the Nasdaq exchange. It includes companies from several industries and is often associated with technology stocks. Check the source to see which Nasdaq index this series tracks.',
+  russell_2000: 'The Russell 2000 is an index of smaller publicly traded US companies. It is commonly used to follow the performance of US small-cap stocks.',
+  dow_jones: 'The Dow Jones Industrial Average is an index of 30 large US companies. It is price-weighted, so stocks with higher share prices have a larger influence on the index.',
+  ft_wilshire_5000: 'The FT Wilshire 5000 is a broad US stock market index designed to represent a wide range of publicly traded US companies, including companies of different sizes.',
+  msci_eafe: 'The MSCI EAFE Index measures stocks in developed markets outside the US and Canada, covering countries in Europe, Australasia, and the Far East.',
+  us_10_year_treasury: 'The US 10-year Treasury is a US government debt security that matures in ten years. Its yield is widely watched as a benchmark for borrowing costs and financial markets. Check the source to determine exactly what annual measure this column records.',
+  btc: 'Bitcoin is a digital asset that operates on a decentralized network. Its market price can change substantially over short and long periods.',
+  Gold: 'Gold is a precious metal traded globally as a commodity and held by investors and central banks. Its price can be influenced by interest rates, currencies, demand, and market conditions.',
+  us_reits: 'US real estate investment trusts (REITs) are companies that own, operate, or finance income-producing real estate. Check the source for the specific index and return measure used in this series.',
+  eth: 'Ether (ETH) is the native digital asset of the Ethereum network. It is used to pay network fees and can be traded as an investment.',
+  xrp: 'XRP is a digital asset native to the XRP Ledger, a decentralized network used for transferring value.',
+  copper: 'Copper is an industrial metal used in electrical equipment, construction, and manufacturing. Its price is influenced by supply and industrial demand.',
+  silver: 'Silver is a precious metal used both as an investment and in industrial applications, including electronics and solar panels.',
+  dxy: 'The US Dollar Index (DXY) measures the value of the US dollar against a basket of major foreign currencies. The euro has the largest weight in the basket.'
+};
+const shortNames = {ft_wilshire_5000:'WSHIRE 5000', russell_2000:'Russ 2000', us_10_year_treasury:'US 10-year', dxy:'DXY', us_energy_equities:'Energy Equities', us_technology:'Technology', us_healthcare:'Healthcare', us_financials:'Financials', us_materials:'Materials', us_communication_services:'Communication Services', us_consumer_discretionary:'Consumer Discretionary', us_consumer_staples:'Consumer Staples', us_utilities:'Utilities', us_industrials:'Industrials'};
+const $ = id => document.getElementById(id);
+let rows = [], keys = [], visible = new Set(), saveTimer;
+// Triangle icons adapted from Lucide (ISC license): https://lucide.dev/license
+const icon = direction => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${direction === 'up' ? 'M12 3 2 21h20L12 3z' : 'M12 21 2 3h20L12 21z'}"/></svg>`;
+function render() {
+  updateSelectAll();
+  $('columns').replaceChildren();
+  for (const [group, members] of groupMetrics(keys)) {
+    const heading = document.createElement('h3'); heading.className = 'filter-group'; heading.textContent = group; $('columns').append(heading);
+    for (const key of members) {
+    const label = document.createElement('label'), checkbox = document.createElement('input');
+    checkbox.type = 'checkbox'; checkbox.checked = visible.has(key);
+    checkbox.addEventListener('change', () => { checkbox.checked ? visible.add(key) : visible.delete(key); render(); scheduleSave(); });
+    label.append(checkbox, document.createTextNode(shortNames[key] || names[key] || key.replaceAll('_', ' '))); $('columns').append(label);
+    }
+  }
+  const selected = keys.filter(k => visible.has(k));
+  const header = document.createElement('tr');
+  for (const key of [null, ...selected]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = key === null ? 'Year' : (shortNames[key] || names[key] || key.replaceAll('_', ' ')); if (key) { const button = document.createElement('button'); button.type = 'button'; button.className = 'info-button'; button.setAttribute('aria-label', `About ${names[key] || key}`); button.textContent = 'ⓘ'; button.addEventListener('click', () => { $('metric-title').textContent = names[key] || key.replaceAll('_', ' '); $('metric-description').textContent = descriptions[key] || 'No description is available for this metric yet.'; $('metric-dialog').showModal(); }); th.append(' ', button); } header.append(th); }
+  $('table-head').replaceChildren(header);
+  const fragment = document.createDocumentFragment();
+  for (const row of rows) {
+    const tr = document.createElement('tr'), year = document.createElement('td'); year.textContent = row.title; tr.append(year);
+    for (const key of selected) {
+      const td = document.createElement('td'), val = row[key];
+      if (typeof val !== 'number' || !Number.isFinite(val)) { td.textContent = '—'; td.className = 'missing'; }
+      else { const span = document.createElement('span'); span.className = 'value ' + (val > 0 ? 'positive' : val < 0 ? 'negative' : ''); span.append(document.createTextNode(new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}).format(val))); const indicator = document.createElement('span'); indicator.className = 'indicator'; if (val !== 0) indicator.innerHTML = icon(val > 0 ? 'up' : 'down'); span.append(indicator); td.append(span); }
+      tr.append(td);
+    }
+    fragment.append(tr);
+  }
+  $('table-body').replaceChildren(fragment);
+}
+function scheduleSave() { clearTimeout(saveTimer); $('save-status').textContent = 'Saving…'; saveTimer = setTimeout(save, 250); }
+async function save() { try { const response = await fetch('settings.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visibleColumns:keys.filter(k => visible.has(k))})}); if (!response.ok) throw new Error(); $('save-status').textContent = 'Column selection saved.'; } catch { $('save-status').textContent = 'Could not save column selection.'; } }
+$('close-dialog').addEventListener('click', () => $('metric-dialog').close());
+$('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
+$('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
+(async () => { try {
+  const response = await fetch('yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
+  const data = await response.json(); if (!Array.isArray(data)) throw new Error('The JSON must contain an array of yearly records.');
+  rows = data.filter(r => r && /^\d{4}$/.test(String(r.title))).sort((a,b) => Number(b.title)-Number(a.title));
+  keys = [...new Set(rows.flatMap(row => Object.keys(row).filter(k => k !== 'title')))];
+  visible = new Set(keys);
+  try { const settings = await fetch('settings.php', {cache:'no-store'}); if (settings.ok) { const saved = await settings.json(); if (Array.isArray(saved.visibleColumns)) visible = new Set(saved.visibleColumns.filter(k => keys.includes(k))); } } catch { $('save-status').textContent = 'Could not load saved settings.'; }
+  render();
+} catch (error) { $('message').textContent = `Unable to load report: ${error.message}`; } })();

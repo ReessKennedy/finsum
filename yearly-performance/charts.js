@@ -1,0 +1,36 @@
+'use strict';
+const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jones:'Dow Jones',ft_wilshire_5000:'WSHIRE 5000',msci_eafe:'MSCI EAFE',us_10_year_treasury:'US 10-year',btc:'Bitcoin',Gold:'Gold',dxy:'DXY',us_reits:'US REITs',eth:'Ethereum',xrp:'XRP',copper:'Copper',silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'Energy Equities',us_technology:'Technology',us_healthcare:'Healthcare',us_financials:'Financials',us_materials:'Materials',us_communication_services:'Communication Services',us_consumer_discretionary:'Consumer Discretionary',us_consumer_staples:'Consumer Staples',us_utilities:'Utilities',us_industrials:'Industrials'};
+const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
+let rows=[], keys=[], visible=new Set(), timer;
+const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function el(tag,attrs={}) {const node=document.createElementNS(svgNS,tag); for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v)); return node;}
+function save(){clearTimeout(timer); $('save-status').textContent='Saving…'; timer=setTimeout(async()=>{try{const r=await fetch('settings.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visibleColumns:keys.filter(k=>visible.has(k))})}); if(!r.ok) throw Error(); $('save-status').textContent='Column selection saved.';}catch{$('save-status').textContent='Could not save column selection.';}},250);}
+function render(){
+ updateSelectAll();
+ $('columns').replaceChildren(); for(const [group,members] of groupMetrics(keys)){const heading=document.createElement('h3');heading.className='filter-group';heading.textContent=group;$('columns').append(heading);for(const key of members){const label=document.createElement('label'),box=document.createElement('input'); box.type='checkbox';box.checked=visible.has(key);box.addEventListener('change',()=>{box.checked?visible.add(key):visible.delete(key);render();save();});label.append(box,document.createTextNode(names[key]||key.replaceAll('_',' ')));$('columns').append(label);}}
+ const start=Number($('from-year').value),end=Number($('to-year').value); $('charts').replaceChildren();
+ if(start>end){$('message').textContent='Choose a starting year no later than the ending year.';return;} $('message').textContent='';
+ const selected=keys.filter(k=>visible.has(k)), filtered=rows.filter(r=>Number(r.title)>=start&&Number(r.title)<=end);
+ if(!selected.length){$('message').textContent='Select at least one metric to display charts.';return;}
+ const all=filtered.flatMap(r=>selected.map(k=>r[k]).filter(v=>typeof v==='number'&&Number.isFinite(v)));
+ const bounds=values=>{let min=Math.min(0,...values),max=Math.max(0,...values);if(min===max){min=-1;max=1;}return [min,max];};
+ const shared=bounds(all);
+ for(const key of selected){
+  const values=filtered.map(r=>r[key]).filter(v=>typeof v==='number'&&Number.isFinite(v));
+  const card=document.createElement('article');card.className='chart-card';const heading=document.createElement('h3');heading.textContent=names[key]||key.replaceAll('_',' ');card.append(heading);
+  if(!values.length){const p=document.createElement('p');p.className='chart-empty';p.textContent='No data for this period.';card.append(p);$('charts').append(card);continue;}
+  const [min,max]=$('scale').value==='shared'?shared:bounds(values), width=900,height=180,left=65,right=12,top=15,bottom=27,plotW=width-left-right,plotH=height-top-bottom;
+  const transform = $('spacing').value === 'log' ? v => Math.sign(v) * Math.log1p(Math.abs(v)) : v => v;
+  const scaledMin=transform(min), scaledMax=transform(max);
+  const y=v=>top+(scaledMax-transform(v))/(scaledMax-scaledMin)*plotH, zero=y(0);
+  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`${names[key]||key}: annual figures from ${start} to ${end}`});
+  for(const [val,pos] of [[max,top],[0,zero],[min,top+plotH]]) {if(val===0&&(zero===top||zero===top+plotH))continue;const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:val===0?'#96a6b5':'#e9eef3','stroke-width':val===0?1.2:1});svg.append(line);const t=el('text',{x:left-8,y:Math.max(10,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});t.textContent=format(val);svg.append(t);}
+  const span=end-start+1,step=plotW/span, barWidth=Math.max(1,step*.72);
+  for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value))continue;const x=left+(Number(row.title)-start)*step+(step-barWidth)/2, pos=y(value);const rect=el('rect',{x,y:Math.min(pos,zero),width:barWidth,height:Math.max(1,Math.abs(pos-zero)),fill:value<0?'#c66068':'#27946f',tabindex:'0','aria-label':`${row.title}: ${format(value)}`});const title=el('title');title.textContent=`${row.title}: ${format(value)}`;rect.append(title);svg.append(rect);}
+  for(const [year,anchor] of [[start,'start'],[end,'end']]){const t=el('text',{x:year===start?left:width-right,y:height-5,'text-anchor':anchor,class:'axis-label'});t.textContent=year;svg.append(t);}
+  card.append(svg);$('charts').append(card);
+ }
+}
+$('select-all').addEventListener('change',event=>{visible=event.target.checked?new Set(keys):new Set();render();save();});for(const id of ['from-year','to-year','scale','spacing'])$(id).addEventListener('change',render);
+(async()=>{try{const response=await fetch('yearly-data.json',{cache:'no-store'});if(!response.ok)throw Error('Could not load yearly data.');const data=await response.json();if(!Array.isArray(data))throw Error('Invalid data format.');rows=data.filter(r=>r&&/^\d{4}$/.test(String(r.title))).sort((a,b)=>Number(a.title)-Number(b.title));if(!rows.length)throw Error('No yearly records found.');keys=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>k!=='title')))];visible=new Set(keys);try{const r=await fetch('settings.php',{cache:'no-store'});if(r.ok){const settings=await r.json();if(Array.isArray(settings.visibleColumns))visible=new Set(settings.visibleColumns.filter(k=>keys.includes(k)));}}catch{$('save-status').textContent='Could not load saved settings.';}
+ const years=[...new Set(rows.map(r=>Number(r.title)))];for(const id of ['from-year','to-year'])for(const year of years){const opt=document.createElement('option');opt.value=year;opt.textContent=year;$(id).append(opt);}$('from-year').value=years[0];$('to-year').value=years[years.length-1];render();}catch(e){$('message').textContent=`Unable to load charts: ${e.message}`;}})();
