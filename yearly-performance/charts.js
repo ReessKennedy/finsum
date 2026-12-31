@@ -14,18 +14,20 @@ function save(){clearTimeout(timer); $('save-status').textContent='Saving…'; t
 function renderComparison(selected){
  const year=Number($('comparison-year').value), row=rows.find(r=>Number(r.title)===year);
  if(!row){$('message').textContent='No data for this year.';return;}
- const entries=selected.map(key=>({name:names[key]||key.replaceAll('_',' '),value:row[key]}));
+ const entries=selected.map(key=>({key,name:names[key]||key.replaceAll('_',' '),value:row[key]}));
  entries.sort((a,b)=>{const av=typeof a.value==='number'&&Number.isFinite(a.value),bv=typeof b.value==='number'&&Number.isFinite(b.value);return av&&bv?b.value-a.value:av?-1:bv?1:a.name.localeCompare(b.name);});
  const extent=Math.max(1,...entries.map(e=>typeof e.value==='number'&&Number.isFinite(e.value)?Math.abs(e.value):0));
  const chart=document.createElement('div');chart.className='comparison-chart';chart.setAttribute('aria-label',`Selected measures in ${year}, sorted from highest to lowest`);
  const heading=document.createElement('h3');heading.textContent=`${year} annual comparison`;chart.append(heading);
- for(const {name,value} of entries){
+ for(const {key,name,value} of entries){
   const valid=typeof value==='number'&&Number.isFinite(value),item=document.createElement('div');item.className='comparison-row';
   const label=document.createElement('span');label.className='comparison-name';label.textContent=name;
   const track=document.createElement('span');track.className='comparison-track';
   if(valid){const bar=document.createElement('span');bar.className=`comparison-bar ${value<0?'comparison-negative':'comparison-positive'}`;bar.style.width=`${Math.abs(value)/extent*50}%`;bar.style.left=value<0?`${50-Math.abs(value)/extent*50}%`:'50%';track.append(bar);}
   const amount=document.createElement('span');amount.className='comparison-value';amount.textContent=valid?`${value>0?'+':''}${format(value)}%`:'—';
-  item.append(label,track,amount);chart.append(item);
+  const remove=document.createElement('button');remove.type='button';remove.className='comparison-remove';remove.textContent='×';remove.title=`Hide ${name}`;remove.setAttribute('aria-label',`Hide ${name} from comparison`);
+  remove.addEventListener('click',()=>{visible.delete(key);render();save();});
+  item.append(label,track,amount,remove);chart.append(item);
  }
  $('charts').append(chart);
 }
