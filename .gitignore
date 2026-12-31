@@ -12,3 +12,6 @@
 
 # Legacy server-side report preferences (kept locally if present)
 /data/.report-settings.json
+
+# Local design experiments
+/_design/
