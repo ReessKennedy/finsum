@@ -9,4 +9,4 @@
 
 .report-nav a{display:inline-flex;align-items:center;gap:6px}.report-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.select-all{display:flex;align-items:center;gap:7px;color:#34465a;font-weight:600;cursor:pointer}.select-all input{accent-color:#2b648e;width:15px;height:15px}
+.select-all{display:flex;align-items:center;gap:7px;color:#34465a;font-weight:600;cursor:pointer}.select-all input,.group-select{accent-color:#2b648e;width:15px;height:15px}.filter-group{display:flex;align-items:center;gap:6px}.group-select{margin:0;flex:none}

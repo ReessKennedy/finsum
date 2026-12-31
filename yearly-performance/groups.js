@@ -23,3 +23,18 @@ function updateSelectAll() {
   checkbox.checked = keys.length > 0 && selected === keys.length;
   checkbox.indeterminate = selected > 0 && selected < keys.length;
 }
+
+function createGroupHeading(group, members, visible, onChange) {
+  const heading = document.createElement('h3');
+  heading.className = 'filter-group';
+  const checkbox = document.createElement('input');
+  const selected = members.filter(key => visible.has(key)).length;
+  checkbox.type = 'checkbox';
+  checkbox.className = 'group-select';
+  checkbox.setAttribute('aria-label', `Select ${group}`);
+  checkbox.checked = selected === members.length;
+  checkbox.indeterminate = selected > 0 && selected < members.length;
+  checkbox.addEventListener('change', () => onChange(members, checkbox.checked));
+  heading.append(checkbox, document.createTextNode(group));
+  return heading;
+}
