@@ -6,3 +6,6 @@
 
 # Private documentation is maintained in its own Git repository
 /docs-finsum-private/
+
+# SVG drafts awaiting review
+/assets/svg/
