@@ -25,3 +25,5 @@ body.dark-theme .missing{color:#728291}
 body.dark-theme dialog{background:#182029;color:#dbe4ed}
 body.dark-theme dialog p{color:#b6c5d1}
 body.dark-theme .theme-settings-button{color:#a9bac8}
+
+body.dark-theme .sidebar-logo img{filter:brightness(0) invert(.88)}
