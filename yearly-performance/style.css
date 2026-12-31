@@ -40,3 +40,6 @@ body.dark-theme .comparison-remove:hover,body.dark-theme .comparison-remove:focu
 .chart-range{font-size:11px;font-weight:400;color:#8b99a7;margin-left:7px}
 body.dark-theme .chart-range{color:#91a3b4}
 .chart-card rect{opacity:.72}.chart-card rect:focus,.chart-card rect:hover{stroke:none;opacity:1;outline:none}
+.chart-tooltip{position:fixed;z-index:20;pointer-events:none;padding:5px 8px;border:1px solid #cbd7e2;border-radius:4px;background:#fff;color:#34465a;box-shadow:0 3px 10px #20344b1c;font-size:12px;line-height:1.2;white-space:nowrap}
+.chart-tooltip[hidden]{display:none}
+body.dark-theme .chart-tooltip{border-color:#465766;background:#202b35;color:#dbe4ed;box-shadow:0 3px 10px #0006}

@@ -12,6 +12,10 @@ shareButton.addEventListener('click',async()=>{try{await navigator.clipboard.wri
 document.querySelector('.chart-controls').append(shareButton);
 let rows=[], keys=[], visible=new Set(), timer;
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const tooltip=document.createElement('div');tooltip.className='chart-tooltip';tooltip.hidden=true;document.body.append(tooltip);
+function showTooltip(rect,text,x,y){tooltip.textContent=text;tooltip.hidden=false;const box=tooltip.getBoundingClientRect();tooltip.style.left=`${Math.max(8,Math.min(window.innerWidth-box.width-8,x+12))}px`;tooltip.style.top=`${Math.max(8,y-box.height-10)}px`;}
+function hideTooltip(){tooltip.hidden=true;}
+function bindTooltip(rect,text){rect.addEventListener('pointerenter',event=>showTooltip(rect,text,event.clientX,event.clientY));rect.addEventListener('pointermove',event=>showTooltip(rect,text,event.clientX,event.clientY));rect.addEventListener('pointerleave',hideTooltip);rect.addEventListener('focus',()=>{const box=rect.getBoundingClientRect();showTooltip(rect,text,box.left+box.width/2,box.top);});rect.addEventListener('blur',hideTooltip);}
 const urlFields={view:'chart-view',year:'comparison-year',from:'from-year',to:'to-year',scale:'scale',spacing:'spacing',columns:'chart-columns'};
 function applyUrlState(){
  const params=new URLSearchParams(location.search);
@@ -47,6 +51,7 @@ function renderComparison(selected){
  $('charts').append(chart);
 }
 function render(){
+ hideTooltip();
  updateSelectAll();
  updateUrl();
  const comparison=$('chart-view').value==='comparison';
@@ -76,7 +81,7 @@ function render(){
   const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`${names[key]||key}: annual figures from ${start} to ${end}`});
   for(const [val,pos] of [[max,top],[0,zero],[min,top+plotH]]) {if(val===0&&(zero===top||zero===top+plotH))continue;const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:'#647b8d','stroke-width':1.2});svg.append(line);const t=el('text',{x:left-8,y:Math.max(10,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});t.textContent=`${format(val)}%`;svg.append(t);}
   const span=end-start+1,step=plotW/span, barWidth=Math.max(1,step*.72);
-  for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value))continue;const x=left+(Number(row.title)-start)*step+(step-barWidth)/2, pos=y(value);const rect=el('rect',{x,y:Math.min(pos,zero),width:barWidth,height:Math.max(1,Math.abs(pos-zero)),fill:value<0?'#c66068':'#27946f',tabindex:'0','aria-label':`${row.title}: ${format(value)}`});const title=el('title');title.textContent=`${row.title}: ${format(value)}`;rect.append(title);svg.append(rect);}
+  for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value))continue;const x=left+(Number(row.title)-start)*step+(step-barWidth)/2, pos=y(value), tooltipText=`${row.title}: ${format(value)}%`;const rect=el('rect',{x,y:Math.min(pos,zero),width:barWidth,height:Math.max(1,Math.abs(pos-zero)),fill:value<0?'#c66068':'#27946f',tabindex:'0','aria-label':tooltipText});bindTooltip(rect,tooltipText);svg.append(rect);}
   const tickCount=Math.min(6,span), tickStep=(span-1)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),x=left+(year-start)*step;const t=el('text',{x,y:height-5,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});t.textContent=year;svg.append(t);}
   card.append(svg);$('charts').append(card);
  }
