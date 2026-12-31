@@ -26,7 +26,7 @@ function render() {
   updateSelectAll();
   $('columns').replaceChildren();
   for (const [group, members] of groupMetrics(keys)) {
-    const heading = document.createElement('h3'); heading.className = 'filter-group'; heading.textContent = group; $('columns').append(heading);
+    $('columns').append(createGroupHeading(group, members, visible, (groupMembers, checked) => { groupMembers.forEach(key => checked ? visible.add(key) : visible.delete(key)); render(); scheduleSave(); }));
     for (const key of members) {
     const label = document.createElement('label'), checkbox = document.createElement('input');
     checkbox.type = 'checkbox'; checkbox.checked = visible.has(key);
