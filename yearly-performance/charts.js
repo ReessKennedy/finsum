@@ -4,21 +4,46 @@ document.querySelector('.report-heading h2').innerHTML='<span class="title-main"
 setupThemeSettings();
 setupChartInfo();
 const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jones:'Dow Jones',ft_wilshire_5000:'WSHIRE 5000',msci_eafe:'MSCI EAFE',us_10_year_treasury:'US 10-year',btc:'Bitcoin',Gold:'Gold',dxy:'DXY',us_reits:'US REITs',eth:'Ethereum',xrp:'XRP',copper:'Copper',silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'Energy Equities',us_technology:'Technology',us_healthcare:'Healthcare',us_financials:'Financials',us_materials:'Materials',us_communication_services:'Communication',us_consumer_discretionary:'Cons Dis',us_consumer_staples:'Cons Staples',us_utilities:'Utilities',us_industrials:'Industrials'};
-function setupChartColumns(){const controls=document.querySelector('.chart-controls');if(!controls||document.getElementById('chart-columns'))return;const label=document.createElement('label');label.textContent='Charts per row ';const select=document.createElement('select');select.id='chart-columns';for(const value of [1,2,3,4]){const option=document.createElement('option');option.value=value;option.textContent=value;if(value===2)option.selected=true;select.append(option);}label.append(select);controls.append(label);}
+function setupChartColumns(){const controls=document.querySelector('.chart-controls');if(!controls||document.getElementById('chart-columns'))return;const label=document.createElement('label');label.id='chart-columns-label';label.textContent='Charts per row ';const select=document.createElement('select');select.id='chart-columns';for(const value of [1,2,3,4]){const option=document.createElement('option');option.value=value;option.textContent=value;if(value===2)option.selected=true;select.append(option);}label.append(select);controls.append(label);}
 const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
 setupChartColumns();
 let rows=[], keys=[], visible=new Set(), timer;
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function el(tag,attrs={}) {const node=document.createElementNS(svgNS,tag); for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v)); return node;}
 function save(){clearTimeout(timer); $('save-status').textContent='Saving…'; timer=setTimeout(async()=>{try{const r=await fetch('settings.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visibleColumns:keys.filter(k=>visible.has(k))})}); if(!r.ok) throw Error(); $('save-status').textContent='Column selection saved.';}catch{$('save-status').textContent='Could not save column selection.';}},250);}
+function renderComparison(selected){
+ const year=Number($('comparison-year').value), row=rows.find(r=>Number(r.title)===year);
+ if(!row){$('message').textContent='No data for this year.';return;}
+ const entries=selected.map(key=>({name:names[key]||key.replaceAll('_',' '),value:row[key]}));
+ entries.sort((a,b)=>{const av=typeof a.value==='number'&&Number.isFinite(a.value),bv=typeof b.value==='number'&&Number.isFinite(b.value);return av&&bv?b.value-a.value:av?-1:bv?1:a.name.localeCompare(b.name);});
+ const extent=Math.max(1,...entries.map(e=>typeof e.value==='number'&&Number.isFinite(e.value)?Math.abs(e.value):0));
+ const chart=document.createElement('div');chart.className='comparison-chart';chart.setAttribute('aria-label',`Selected measures in ${year}, sorted from highest to lowest`);
+ const heading=document.createElement('h3');heading.textContent=`${year} annual comparison`;chart.append(heading);
+ for(const {name,value} of entries){
+  const valid=typeof value==='number'&&Number.isFinite(value),item=document.createElement('div');item.className='comparison-row';
+  const label=document.createElement('span');label.className='comparison-name';label.textContent=name;
+  const track=document.createElement('span');track.className='comparison-track';
+  if(valid){const bar=document.createElement('span');bar.className=`comparison-bar ${value<0?'comparison-negative':'comparison-positive'}`;bar.style.width=`${Math.abs(value)/extent*50}%`;bar.style.left=value<0?`${50-Math.abs(value)/extent*50}%`:'50%';track.append(bar);}
+  const amount=document.createElement('span');amount.className='comparison-value';amount.textContent=valid?`${value>0?'+':''}${format(value)}%`:'—';
+  item.append(label,track,amount);chart.append(item);
+ }
+ $('charts').append(chart);
+}
 function render(){
  updateSelectAll();
+ const comparison=$('chart-view').value==='comparison';
+ document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison);
+ document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
+ $('chart-columns-label').hidden=comparison;
+ $('charts').classList.toggle('comparison-mode',comparison);
  $('charts').style.setProperty('--chart-columns',$('chart-columns').value);
  $('columns').replaceChildren(); for(const [group,members] of groupMetrics(keys)){$('columns').append(createGroupHeading(group,members,visible,(groupMembers,checked)=>{groupMembers.forEach(key=>checked?visible.add(key):visible.delete(key));render();save();}));for(const key of members){const label=document.createElement('label'),box=document.createElement('input'); box.type='checkbox';box.checked=visible.has(key);box.addEventListener('change',()=>{box.checked?visible.add(key):visible.delete(key);render();save();});label.append(box,document.createTextNode(names[key]||key.replaceAll('_',' ')));$('columns').append(label);}}
  const start=Number($('from-year').value),end=Number($('to-year').value); $('charts').replaceChildren();
- if(start>end){$('message').textContent='Choose a starting year no later than the ending year.';return;} $('message').textContent='';
+ $('message').textContent='';
  const selected=keys.filter(k=>visible.has(k)), filtered=rows.filter(r=>Number(r.title)>=start&&Number(r.title)<=end);
  if(!selected.length){$('message').textContent='Select at least one metric to display charts.';return;}
+ if(comparison){renderComparison(selected);return;}
+ if(start>end){$('message').textContent='Choose a starting year no later than the ending year.';return;}
  const all=filtered.flatMap(r=>selected.map(k=>r[k]).filter(v=>typeof v==='number'&&Number.isFinite(v)));
  const bounds=values=>{let min=Math.min(0,...values),max=Math.max(0,...values);if(min===max){min=-1;max=1;}return [min,max];};
  const shared=bounds(all);
@@ -38,6 +63,6 @@ function render(){
   card.append(svg);$('charts').append(card);
  }
 }
-$('select-all').addEventListener('change',event=>{visible=event.target.checked?new Set(keys):new Set();render();save();});for(const id of ['from-year','to-year','scale','spacing','chart-columns'])$(id).addEventListener('change',render);
+$('select-all').addEventListener('change',event=>{visible=event.target.checked?new Set(keys):new Set();render();save();});for(const id of ['chart-view','comparison-year','from-year','to-year','scale','spacing','chart-columns'])$(id).addEventListener('change',render);
 (async()=>{try{const response=await fetch('yearly-data.json',{cache:'no-store'});if(!response.ok)throw Error('Could not load yearly data.');const data=await response.json();if(!Array.isArray(data))throw Error('Invalid data format.');rows=data.filter(r=>r&&/^\d{4}$/.test(String(r.title))).sort((a,b)=>Number(a.title)-Number(b.title));if(!rows.length)throw Error('No yearly records found.');keys=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>k!=='title')))];visible=new Set(keys);try{const r=await fetch('settings.php',{cache:'no-store'});if(r.ok){const settings=await r.json();if(Array.isArray(settings.visibleColumns))visible=new Set(settings.visibleColumns.filter(k=>keys.includes(k)));}}catch{$('save-status').textContent='Could not load saved settings.';}
- const years=[...new Set(rows.map(r=>Number(r.title)))];for(const id of ['from-year','to-year'])for(const year of years){const opt=document.createElement('option');opt.value=year;opt.textContent=year;$(id).append(opt);}$('from-year').value=years[0];$('to-year').value=years[years.length-1];render();}catch(e){$('message').textContent=`Unable to load charts: ${e.message}`;}})();
+ const years=[...new Set(rows.map(r=>Number(r.title)))];for(const id of ['from-year','to-year','comparison-year'])for(const year of years){const opt=document.createElement('option');opt.value=year;opt.textContent=year;$(id).append(opt);}$('from-year').value=years[0];$('to-year').value=years[years.length-1];$('comparison-year').value=years[years.length-1];render();}catch(e){$('message').textContent=`Unable to load charts: ${e.message}`;}})();
