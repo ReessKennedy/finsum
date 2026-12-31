@@ -52,18 +52,22 @@ function setupThemeSettings() {
   actions.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
-  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-choice"><option value="cards">Cards</option><option value="flat">Divider</option><option value="dark">Dark</option></select></label>';
+  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-layout"><option value="cards">Cards</option><option value="flat">Divider</option></select></label><label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option></select></label>';
   document.body.append(dialog);
-  const choice = dialog.querySelector('#theme-choice');
+  const layoutChoice = dialog.querySelector('#theme-layout');
+  const colorChoice = dialog.querySelector('#theme-color');
   const close = dialog.querySelector('.theme-close');
   const savedValue = localStorage.getItem('yearly-performance-theme');
-  const saved = ['cards', 'flat', 'dark'].includes(savedValue) ? savedValue : 'cards';
-  const apply = theme => { link.disabled = theme !== 'flat'; darkLink.disabled = theme !== 'dark'; document.body.classList.toggle('flat-theme', theme === 'flat'); document.body.classList.toggle('dark-theme', theme === 'dark'); localStorage.setItem('yearly-performance-theme', theme); };
-  choice.value = saved;
-  apply(saved);
+  const savedLayout = localStorage.getItem('yearly-performance-layout') || (savedValue === 'flat' ? 'flat' : 'cards');
+  const savedColor = localStorage.getItem('yearly-performance-color') || (savedValue === 'dark' ? 'dark' : 'light');
+  const apply = (layout, color) => { link.disabled = layout !== 'flat'; darkLink.disabled = color !== 'dark'; document.body.classList.toggle('flat-theme', layout === 'flat'); document.body.classList.toggle('dark-theme', color === 'dark'); localStorage.setItem('yearly-performance-layout', layout); localStorage.setItem('yearly-performance-color', color); };
+  layoutChoice.value = savedLayout;
+  colorChoice.value = savedColor;
+  apply(savedLayout, savedColor);
   button.addEventListener('click', () => dialog.showModal());
   close.addEventListener('click', () => dialog.close());
-  choice.addEventListener('change', () => apply(choice.value));
+  layoutChoice.addEventListener('change', () => apply(layoutChoice.value, colorChoice.value));
+  colorChoice.addEventListener('change', () => apply(layoutChoice.value, colorChoice.value));
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
 
