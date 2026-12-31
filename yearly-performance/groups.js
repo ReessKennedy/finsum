@@ -35,6 +35,6 @@ function createGroupHeading(group, members, visible, onChange) {
   checkbox.checked = selected === members.length;
   checkbox.indeterminate = selected > 0 && selected < members.length;
   checkbox.addEventListener('change', () => onChange(members, checkbox.checked));
-  heading.append(checkbox, document.createTextNode(group));
+  heading.append(document.createTextNode(group), checkbox);
   return heading;
 }
