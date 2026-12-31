@@ -41,6 +41,7 @@ function createGroupHeading(group, members, visible, onChange) {
 
 function setupThemeSettings() {
   const link = document.getElementById('flat-theme');
+  const darkLink = document.getElementById('dark-theme');
   const actions = document.querySelector('.actions');
   if (!link || !actions || document.getElementById('theme-settings')) return;
   const button = document.createElement('button');
@@ -51,12 +52,13 @@ function setupThemeSettings() {
   actions.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
-  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-choice"><option value="cards">Cards</option><option value="flat">Divider</option></select></label>';
+  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-choice"><option value="cards">Cards</option><option value="flat">Divider</option><option value="dark">Dark</option></select></label>';
   document.body.append(dialog);
   const choice = dialog.querySelector('#theme-choice');
   const close = dialog.querySelector('.theme-close');
-  const saved = localStorage.getItem('yearly-performance-theme') === 'flat' ? 'flat' : 'cards';
-  const apply = theme => { link.disabled = theme !== 'flat'; document.body.classList.toggle('flat-theme', theme === 'flat'); localStorage.setItem('yearly-performance-theme', theme); };
+  const savedValue = localStorage.getItem('yearly-performance-theme');
+  const saved = ['cards', 'flat', 'dark'].includes(savedValue) ? savedValue : 'cards';
+  const apply = theme => { link.disabled = theme !== 'flat'; darkLink.disabled = theme !== 'dark'; document.body.classList.toggle('flat-theme', theme === 'flat'); document.body.classList.toggle('dark-theme', theme === 'dark'); localStorage.setItem('yearly-performance-theme', theme); };
   choice.value = saved;
   apply(saved);
   button.addEventListener('click', () => dialog.showModal());
