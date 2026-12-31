@@ -42,4 +42,6 @@ body.dark-theme .chart-range{color:#91a3b4}
 .chart-card rect{opacity:.72}.chart-card rect:focus,.chart-card rect:hover{stroke:none;opacity:1;outline:none}
 .chart-tooltip{position:fixed;z-index:20;pointer-events:none;padding:5px 8px;border:1px solid #cbd7e2;border-radius:4px;background:#fff;color:#34465a;box-shadow:0 3px 10px #20344b1c;font-size:12px;line-height:1.2;white-space:nowrap}
 .chart-tooltip[hidden]{display:none}
+.chart-tooltip.positive{background:#e4f4ed;border-color:#9bcdb8;color:#176d50}.chart-tooltip.negative{background:#fbe8e9;border-color:#e2a7aa;color:#a33f47}
 body.dark-theme .chart-tooltip{border-color:#465766;background:#202b35;color:#dbe4ed;box-shadow:0 3px 10px #0006}
+body.dark-theme .chart-tooltip.positive{background:#183d32;border-color:#397b63;color:#b5e4d0}body.dark-theme .chart-tooltip.negative{background:#4a272c;border-color:#915057;color:#f2b8bd}
