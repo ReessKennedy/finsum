@@ -18,5 +18,5 @@
     <path d="M0 240 L20 234"/>
     <path d="M1060 20 L1080 5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:draw 0.15s linear 3.9s forwards" class="edge-end"/>
   </g>
-  <g transform="translate(0 291)"><text x="12">1921</text><text x="216" text-anchor="middle">1940</text><text x="432" text-anchor="middle">1960</text><text x="648" text-anchor="middle">1980</text><text x="864" text-anchor="middle">2000</text><text x="1068" text-anchor="end">2026</text></g>
+  <g transform="translate(0 291)"><text x="6">1921</text><text x="216" text-anchor="middle">1940</text><text x="432" text-anchor="middle">1960</text><text x="648" text-anchor="middle">1980</text><text x="864" text-anchor="middle">2000</text><text x="1074" text-anchor="end">2026</text></g>
 </svg>
