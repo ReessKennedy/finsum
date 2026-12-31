@@ -27,12 +27,12 @@
 .comparison-bar{position:absolute;top:2px;height:13px;border-radius:2px}
 .comparison-positive{background:#27946f}.comparison-negative{background:#c66068}
 .comparison-value{text-align:right;color:#34465a}
-.comparison-remove{border:0;background:transparent;color:#a3b0bc;padding:0;width:22px;height:22px;font-size:18px;line-height:1;font-weight:300}
-.comparison-remove:hover,.comparison-remove:focus-visible{background:#edf2f6;color:#40546a}
+.comparison-remove{border:0;background:transparent;color:#a3b0bc;opacity:.5;padding:0;width:22px;height:22px;font-size:18px;line-height:1;font-weight:300}
+.comparison-remove:hover,.comparison-remove:focus-visible{background:#edf2f6;color:#40546a;opacity:1}
 @media(max-width:620px){.comparison-chart{padding:12px 10px}.comparison-row{grid-template-columns:minmax(72px,105px) minmax(0,1fr) 65px 22px;gap:6px;font-size:11px}}
 body.dark-theme .comparison-chart{border-color:#344250;background:#1b252e}
 body.dark-theme .comparison-chart h3,body.dark-theme .comparison-name,body.dark-theme .comparison-value{color:#cbd7e1}
 body.dark-theme .comparison-remove{background:transparent;color:#8294a3}
-body.dark-theme .comparison-remove:hover,body.dark-theme .comparison-remove:focus-visible{background:#2a3946;color:#dbe4ed}
+body.dark-theme .comparison-remove:hover,body.dark-theme .comparison-remove:focus-visible{background:#2a3946;color:#dbe4ed;opacity:1}
 
 .select-all{display:flex;align-items:center;gap:7px;color:#34465a;font-weight:600;cursor:pointer}.select-all input,.group-select,.column-list input{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin:0;border:1px solid #b8c4cf;border-radius:3px;background:transparent;flex:none}.select-all input:checked,.group-select:checked,.column-list input:checked{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23657989' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:center;background-repeat:no-repeat;background-size:12px}.select-all input:indeterminate,.group-select:indeterminate{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10' fill='none' stroke='%23657989' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-position:center;background-repeat:no-repeat;background-size:12px}.filter-group{display:flex;align-items:center;justify-content:space-between;gap:6px}.group-select{margin:0;flex:none}
