@@ -50,15 +50,33 @@ function renderComparison(selected){
  }
  $('charts').append(chart);
 }
+function renderGrowth(selected,filtered,start,end){
+ const width=900,height=340,left=58,right=18,top=26,bottom=38,plotW=width-left-right,plotH=height-top-bottom;
+ const colors=['#245e86','#27946f','#b06a2c','#8a5ea8','#c04d55','#517c68','#8d7b3d','#3d7f96'];
+ const series=selected.map((key,index)=>{let amount=100,started=false;const points=[];for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value)){if(started)points.push(null);started=false;continue;}if(!started){amount=100;started=true;}amount*=1+value/100;points.push({year:Number(row.title),amount});}return {key,name:names[key]||key.replaceAll('_',' '),points,color:colors[index%colors.length]};});
+ const all=series.flatMap(item=>item.points.filter(Boolean).map(point=>point.amount));
+ if(!all.length){$('message').textContent='No complete data is available for the selected period.';return;}
+ const max=Math.max(100,...all),min=Math.min(0,...all),range=max-min||1;
+ const x=year=>left+(year-start)/(end-start||1)*plotW, y=amount=>top+(max-amount)/range*plotH;
+ const card=document.createElement('article');card.className='growth-chart';card.setAttribute('aria-label',`Growth of $100 from ${start} to ${end}`);
+ const heading=document.createElement('h3');heading.textContent=`Growth of $100 · ${start}–${end}`;card.append(heading);
+ const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}card.append(legend);
+ const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected measures from ${start} to ${end}`});
+ for(const amount of [max,100,min]){const pos=y(amount);const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:amount===100?'#647b8d':'#e1e7ed','stroke-width':amount===100?1.2:1});svg.append(line);const label=el('text',{x:left-8,y:Math.max(12,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);}
+ const tickCount=Math.min(6,end-start+1),tickStep=(end-start)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),label=el('text',{x:x(year),y:height-8,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});label.textContent=year;svg.append(label);}
+ for(const item of series){const segments=[];let segment=[];for(const point of item.points){if(point)segment.push(point);else if(segment.length){segments.push(segment);segment=[];}}if(segment.length)segments.push(segment);for(const segment of segments){const d=segment.map((point,index)=>`${index?'L':'M'}${x(point.year)},${y(point.amount)}`).join(' ');svg.append(el('path',{d,fill:'none',stroke:item.color,'stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'}));for(const point of segment){const circle=el('circle',{cx:x(point.year),cy:y(point.amount),r:3,fill:item.color,tabindex:'0','aria-label':`${item.name}, ${point.year}: $${format(point.amount)}`});bindTooltip(circle,`${item.name} · ${point.year}: $${format(point.amount)}`,'positive');svg.append(circle);}}}
+ card.append(svg);$('charts').append(card);
+}
 function render(){
  hideTooltip();
  updateSelectAll();
  updateUrl();
- const comparison=$('chart-view').value==='comparison';
- document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison);
+ const view=$('chart-view').value,comparison=view==='comparison',growth=view==='growth';
+ document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison||(growth&&!node.classList.contains('growth-control')));
  document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
- $('chart-columns-label').hidden=comparison;
+ $('chart-columns-label').hidden=comparison||growth;
  $('charts').classList.toggle('comparison-mode',comparison);
+ $('charts').classList.toggle('growth-mode',growth);
  $('charts').style.setProperty('--chart-columns',$('chart-columns').value);
  $('columns').replaceChildren(); for(const [group,members] of groupMetrics(keys)){$('columns').append(createGroupHeading(group,members,visible,(groupMembers,checked)=>{groupMembers.forEach(key=>checked?visible.add(key):visible.delete(key));render();save();}));for(const key of members){const label=document.createElement('label'),box=document.createElement('input'); box.type='checkbox';box.checked=visible.has(key);box.addEventListener('change',()=>{box.checked?visible.add(key):visible.delete(key);render();save();});label.append(box,document.createTextNode(names[key]||key.replaceAll('_',' ')));$('columns').append(label);}}
  const start=Number($('from-year').value),end=Number($('to-year').value); $('charts').replaceChildren();
@@ -67,6 +85,7 @@ function render(){
  if(!selected.length){$('message').textContent='Select at least one metric to display charts.';return;}
  if(comparison){renderComparison(selected);return;}
  if(start>end){$('message').textContent='Choose a starting year no later than the ending year.';return;}
+ if(growth){renderGrowth(selected,filtered,start,end);return;}
  const all=filtered.flatMap(r=>selected.map(k=>r[k]).filter(v=>typeof v==='number'&&Number.isFinite(v)));
  const bounds=values=>{let min=Math.min(0,...values),max=Math.max(0,...values);if(min===max){min=-1;max=1;}return [min,max];};
  const shared=bounds(all);
