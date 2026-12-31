@@ -1,0 +1,28 @@
+{
+    "visibleColumns": [
+        "s_and_p",
+        "nasdaq",
+        "russell_2000",
+        "dow_jones",
+        "ft_wilshire_5000",
+        "msci_eafe",
+        "us_10_year_treasury",
+        "Gold",
+        "dxy",
+        "us_reits",
+        "eth",
+        "copper",
+        "silver",
+        "wti_crude",
+        "henry_hub_gas",
+        "us_technology",
+        "us_healthcare",
+        "us_financials",
+        "us_materials",
+        "us_communication_services",
+        "us_consumer_discretionary",
+        "us_consumer_staples",
+        "us_utilities",
+        "us_industrials"
+    ]
+}
