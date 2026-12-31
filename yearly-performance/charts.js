@@ -7,8 +7,23 @@ const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jone
 function setupChartColumns(){const controls=document.querySelector('.chart-controls');if(!controls||document.getElementById('chart-columns'))return;const label=document.createElement('label');label.id='chart-columns-label';label.textContent='Charts per row ';const select=document.createElement('select');select.id='chart-columns';for(const value of [1,2,3,4]){const option=document.createElement('option');option.value=value;option.textContent=value;if(value===2)option.selected=true;select.append(option);}label.append(select);controls.append(label);}
 const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
 setupChartColumns();
+const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='chart-share-button';shareButton.textContent='Copy link';shareButton.title='Copy a link to this chart view';
+shareButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);shareButton.textContent='Copied!';setTimeout(()=>shareButton.textContent='Copy link',1800);}catch{shareButton.textContent='Copy from address bar';setTimeout(()=>shareButton.textContent='Copy link',2500);}});
+document.querySelector('.chart-controls').append(shareButton);
 let rows=[], keys=[], visible=new Set(), timer;
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const urlFields={view:'chart-view',year:'comparison-year',from:'from-year',to:'to-year',scale:'scale',spacing:'spacing',columns:'chart-columns'};
+function applyUrlState(){
+ const params=new URLSearchParams(location.search);
+ for(const [param,id] of Object.entries(urlFields)){const value=params.get(param),control=$(id);if(value!==null&&[...control.options].some(option=>option.value===value))control.value=value;}
+ if(params.has('metrics'))visible=new Set(params.get('metrics').split(',').filter(key=>keys.includes(key)));
+}
+function updateUrl(){
+ const url=new URL(location.href);
+ for(const [param,id] of Object.entries(urlFields))url.searchParams.set(param,$(id).value);
+ url.searchParams.set('metrics',keys.filter(key=>visible.has(key)).join(','));
+ history.replaceState(null,'',url);
+}
 function el(tag,attrs={}) {const node=document.createElementNS(svgNS,tag); for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v)); return node;}
 function save(){clearTimeout(timer); $('save-status').textContent='Saving…'; timer=setTimeout(async()=>{try{const r=await fetch('settings.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visibleColumns:keys.filter(k=>visible.has(k))})}); if(!r.ok) throw Error(); $('save-status').textContent='Column selection saved.';}catch{$('save-status').textContent='Could not save column selection.';}},250);}
 function renderComparison(selected){
@@ -33,6 +48,7 @@ function renderComparison(selected){
 }
 function render(){
  updateSelectAll();
+ updateUrl();
  const comparison=$('chart-view').value==='comparison';
  document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison);
  document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
@@ -67,4 +83,4 @@ function render(){
 }
 $('select-all').addEventListener('change',event=>{visible=event.target.checked?new Set(keys):new Set();render();save();});for(const id of ['chart-view','comparison-year','from-year','to-year','scale','spacing','chart-columns'])$(id).addEventListener('change',render);
 (async()=>{try{const response=await fetch('yearly-data.json',{cache:'no-store'});if(!response.ok)throw Error('Could not load yearly data.');const data=await response.json();if(!Array.isArray(data))throw Error('Invalid data format.');rows=data.filter(r=>r&&/^\d{4}$/.test(String(r.title))).sort((a,b)=>Number(a.title)-Number(b.title));if(!rows.length)throw Error('No yearly records found.');keys=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>k!=='title')))];visible=new Set(keys);try{const r=await fetch('settings.php',{cache:'no-store'});if(r.ok){const settings=await r.json();if(Array.isArray(settings.visibleColumns))visible=new Set(settings.visibleColumns.filter(k=>keys.includes(k)));}}catch{$('save-status').textContent='Could not load saved settings.';}
- const years=[...new Set(rows.map(r=>Number(r.title)))];for(const id of ['from-year','to-year','comparison-year'])for(const year of years){const opt=document.createElement('option');opt.value=year;opt.textContent=year;$(id).append(opt);}$('from-year').value=years[0];$('to-year').value=years[years.length-1];$('comparison-year').value=years[years.length-1];render();}catch(e){$('message').textContent=`Unable to load charts: ${e.message}`;}})();
+ const years=[...new Set(rows.map(r=>Number(r.title)))];for(const id of ['from-year','to-year','comparison-year'])for(const year of years){const opt=document.createElement('option');opt.value=year;opt.textContent=year;$(id).append(opt);}$('from-year').value=years[0];$('to-year').value=years[years.length-1];$('comparison-year').value=years[years.length-1];applyUrlState();render();}catch(e){$('message').textContent=`Unable to load charts: ${e.message}`;}})();
