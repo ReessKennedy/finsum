@@ -9,8 +9,11 @@
 <body>
 <main>
   <header class="home-header">
-    <p class="home-eyebrow">FINSUM</p>
-    <h1>1921 to present</h1>
+    <div class="home-topbar">
+      <a class="home-logo" href="./" aria-label="FinSum home"><img src="assets/svg/finsum-logo.svg" alt="FinSum" width="116" height="32"></a>
+      <time class="home-clock" id="local-clock" aria-label="Local date and time"></time>
+    </div>
+    <h1>1921–present</h1>
     <p class="home-lede">FinSum is a collection of financial views designed to help people understand long-term trends and make better plans for the future.</p>
     <figure class="hero-chart">
       <img src="assets/svg/long-term-chart.svg" alt="Illustrative stock chart drawing from 1921 to 2026, with rises and declines along a long-term upward path.">
@@ -52,5 +55,6 @@
   </section>
   </div>
 </main>
+<script src="assets/home.js" defer></script>
 </body>
 </html>
