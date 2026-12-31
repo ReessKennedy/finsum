@@ -3,3 +3,6 @@
 /.server.log
 /yearly-performance/.server-state
 /yearly-performance/.server.log
+
+# Private documentation is maintained in its own Git repository
+/docs-finsum-private/
