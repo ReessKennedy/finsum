@@ -1,5 +1,15 @@
 # Yearly Performance View Notes
 
+## Annual percentage heatmap
+
+Choose this mode in the yearly chart selector to compare selected measures across years. The sidebar chooses rows and the From/To controls choose columns. The view is included in shareable URLs.
+
+- Green indicates positive values and red indicates negative values.
+- A neutral cell labeled 0 represents zero. A hatched cell represents missing data.
+- Color intensity is shared across all measures and saturates at ±50% so extreme outliers do not obscure smaller changes.
+- Hover, keyboard focus, or tap reveals the exact percentage. The chart info dialog explains the color scale and differences in return conventions.
+- The table scrolls across long periods with measure labels and year headings kept visible.
+
 ## Percentage timeline
 
 The Percentage timeline shows one annual percentage bar chart per selected measure across a chosen year range.
