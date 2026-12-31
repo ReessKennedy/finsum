@@ -9,7 +9,7 @@ body.dark-theme button:hover{background:var(--tone-24313d)}
 body.dark-theme .report-nav{border-color:var(--tone-3a4a59);background:var(--tone-202b35)}
 body.dark-theme .report-nav a{color:var(--tone-a9bac8)}
 body.dark-theme .report-nav a:hover{background:var(--tone-2a3946);color:var(--tone-dbe8f2)}
-body.dark-theme .report-nav a[aria-current=page]{background:var(--tone-324352);color:var(--tone-dbe8f2)}
+body.dark-theme .report-nav a[aria-current=page]{background:var(--tone-324352);color:var(--nav-selected-text,var(--tone-dbe8f2))}
 body.dark-theme thead th{background:var(--tone-202b35);color:var(--tone-a9bac8)}
 body.dark-theme th,body.dark-theme td{border-color:var(--tone-2b3743)}
 body.dark-theme th:first-child,body.dark-theme td:first-child{background:var(--tone-182029);color:var(--tone-dbe4ed)}
@@ -31,24 +31,30 @@ body.dark-theme{--logo-filter:brightness(0) invert(.88)}
 
 /* Mike Mode uses the dark component styles with a terminal-inspired palette. */
 body.mike-theme{
-  --checkmark-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23ffab1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --indeterminate-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10' fill='none' stroke='%23ffab1a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --terminal-amber:#ffa028; --terminal-highlight:#fb8b1e; --terminal-classic:#f39f41; --terminal-orange:#ff6f00;
+  --terminal-black:#000000; --terminal-positive:#4af6c3; --terminal-negative:#ff433d; --terminal-blue:#0068ff;
+  --checkmark-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23ffa028' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --indeterminate-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10' fill='none' stroke='%23ffa028' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   --logo-filter:brightness(0) saturate(100%) invert(70%) sepia(90%) saturate(1156%) hue-rotate(359deg) brightness(103%);
-  --tone-10151b:#080909; --tone-182029:#101111; --tone-1b252e:#151616;
+  --tone-10151b:var(--terminal-black); --tone-182029:var(--terminal-black); --tone-1b252e:var(--terminal-black);
   --tone-202b35:#1c1b18; --tone-24313d:#30291f; --tone-2a3946:#3a2e1a;
-  --tone-2b3743:#34312b; --tone-2c3946:#3c3830; --tone-324352:#5b3a12;
+  --tone-2b3743:#34312b; --tone-2c3946:#3c3830; --tone-324352:var(--terminal-highlight); --nav-selected-text:var(--terminal-black);
   --tone-344250:#484033; --tone-3a4a59:#514632; --tone-465766:#63543d;
   --tone-dbe4ed:#f3eee4; --tone-dbe8f2:#fff3d9; --tone-cbd7e1:#f0dfc1;
-  --tone-c3cfda:#e4d5bc; --tone-b6c5d1:#d5c8b0; --tone-a9bac8:#dfb873;
+  --tone-c3cfda:#e4d5bc; --tone-b6c5d1:#d5c8b0; --tone-a9bac8:var(--terminal-classic);
   --tone-91a3b4:#bba680; --tone-9daebb:#c1ad8b; --tone-728291:#857a68;
   --tone-718392:#aa8c5b; --tone-8294a3:#aa8c5b; --tone-43566b:#dfc79d;
   --tone-183d32:#163b2a; --tone-397b63:#398d61; --tone-b5e4d0:#b1f2c4;
   --tone-4a272c:#472120; --tone-915057:#a04b42; --tone-f2b8bd:#ffc3b5;
-  --accent:#ffab1a; --positive:#43d17e; --negative:#ff6d5e;
-  --chart-positive:#37ce7b; --chart-negative:#f26455; --chart-axis:#a88c5d; --chart-grid:#403c33;
-  --heatmap-positive:#19794d; --heatmap-neutral:#292820; --heatmap-negative:#9c3f37; --heatmap-zero-text:#dfc79d;
-  --growth-series-1:#ffad1f; --growth-series-2:#43d17e; --growth-series-3:#53b8ff; --growth-series-4:#d59cff;
-  --growth-series-5:#ff7466; --growth-series-6:#54d6c6; --growth-series-7:#edda66; --growth-series-8:#f091cd;
-  --tone-b8c4cf:#8d8069; --tone-aab7c3:#8e7954; --tone-275f8a:#ffc15c;
+  --accent:var(--terminal-amber); --positive:var(--terminal-positive); --negative:var(--terminal-negative);
+  --chart-positive:var(--terminal-positive); --chart-negative:var(--terminal-negative); --chart-axis:#a88c5d; --chart-grid:#403c33;
+  --heatmap-positive:var(--terminal-positive); --heatmap-neutral:#292820; --heatmap-negative:var(--terminal-negative); --heatmap-zero-text:#dfc79d;
+  --growth-series-1:var(--terminal-amber); --growth-series-2:var(--terminal-positive); --growth-series-3:var(--terminal-blue); --growth-series-4:#d59cff;
+  --growth-series-5:var(--terminal-negative); --growth-series-6:#54d6c6; --growth-series-7:#edda66; --growth-series-8:#f091cd;
+  --tone-b8c4cf:#8d8069; --tone-aab7c3:#8e7954; --tone-275f8a:var(--terminal-amber);
   --tone-e6ebef:#292820; --tone-f6f8fa:#3b3930; --tone-8695a3:#c5b08a;
 }
+
+/* The SVG is used as a mask so the logo takes the exact accent color. */
+body.mike-theme .sidebar-logo{background:var(--accent);-webkit-mask:url("svg/finsum-logo.svg") center / contain no-repeat;mask:url("svg/finsum-logo.svg") center / contain no-repeat}
+body.mike-theme .sidebar-logo img{opacity:0}
