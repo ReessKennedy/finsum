@@ -60,7 +60,7 @@ $('close-dialog').addEventListener('click', () => $('metric-dialog').close());
 $('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
 $('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
 (async () => { try {
-  const response = await fetch('../yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
+  const response = await fetch('../data/yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
   const data = await response.json(); if (!Array.isArray(data)) throw new Error('The JSON must contain an array of yearly records.');
   rows = data.filter(r => r && /^\d{4}$/.test(String(r.title))).sort((a,b) => Number(b.title)-Number(a.title));
   keys = [...new Set(rows.flatMap(row => Object.keys(row).filter(k => k !== 'title')))];

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
-$file = __DIR__ . '/.report-settings.json';
+$file = __DIR__ . '/data/.report-settings.json';
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (!is_file($file)) { echo '{}'; exit; }
     $content = file_get_contents($file);
