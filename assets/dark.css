@@ -1,30 +1,30 @@
-body.dark-theme{background:#10151b;color:#dbe4ed}
-body.dark-theme aside,body.dark-theme .report{background:#182029;border-color:#2c3946;box-shadow:0 2px 10px #0005}
-body.dark-theme .column-list label{color:#c3cfda}
-body.dark-theme .select-all{color:#dbe4ed}
-body.dark-theme .filter-group{color:#91a3b4;border-color:#344250}
-body.dark-theme .save-status,body.dark-theme .sidebar-heading p,body.dark-theme .report-heading p,body.dark-theme .note{color:#91a3b4}
-body.dark-theme button{border-color:#3a4a59;background:#182029;color:#cbd7e1}
-body.dark-theme button:hover{background:#24313d}
-body.dark-theme .report-nav{border-color:#3a4a59;background:#202b35}
-body.dark-theme .report-nav a{color:#a9bac8}
-body.dark-theme .report-nav a:hover{background:#2a3946;color:#dbe8f2}
-body.dark-theme .report-nav a[aria-current=page]{background:#324352;color:#dbe8f2}
-body.dark-theme thead th{background:#202b35;color:#a9bac8}
-body.dark-theme th,body.dark-theme td{border-color:#2b3743}
-body.dark-theme th:first-child,body.dark-theme td:first-child{background:#182029;color:#dbe4ed}
-body.dark-theme thead th:first-child{background:#202b35}
-body.dark-theme tbody tr:hover td{background:#202b35}
-body.dark-theme .chart-controls{background:#202b35;border-color:#2b3743}
-body.dark-theme .chart-controls label{color:#a9bac8}
-body.dark-theme .chart-controls select,body.dark-theme .theme-choice select{background:#182029;border-color:#3a4a59;color:#dbe4ed}
-body.dark-theme .chart-card{border-color:#344250;background:#1b252e}
-body.dark-theme .chart-card h3{color:#cbd7e1}
-body.dark-theme .axis-label{fill:#9daebb}
-body.dark-theme .missing{color:#728291}
-body.dark-theme dialog{background:#182029;color:#dbe4ed}
-body.dark-theme dialog p{color:#b6c5d1}
-body.dark-theme .theme-settings-button{background:transparent;color:#718392}
-body.dark-theme .theme-settings-button:hover,body.dark-theme .theme-settings-button:focus-visible{background:#24313d;color:#dbe8f2}
+body.dark-theme{background:var(--tone-10151b);color:var(--tone-dbe4ed)}
+body.dark-theme aside,body.dark-theme .report{background:var(--tone-182029);border-color:var(--tone-2c3946);box-shadow:0 2px 10px var(--tone-0005)}
+body.dark-theme .column-list label{color:var(--tone-c3cfda)}
+body.dark-theme .select-all{color:var(--tone-dbe4ed)}
+body.dark-theme .filter-group{color:var(--tone-91a3b4);border-color:var(--tone-344250)}
+body.dark-theme .save-status,body.dark-theme .sidebar-heading p,body.dark-theme .report-heading p,body.dark-theme .note{color:var(--tone-91a3b4)}
+body.dark-theme button{border-color:var(--tone-3a4a59);background:var(--tone-182029);color:var(--tone-cbd7e1)}
+body.dark-theme button:hover{background:var(--tone-24313d)}
+body.dark-theme .report-nav{border-color:var(--tone-3a4a59);background:var(--tone-202b35)}
+body.dark-theme .report-nav a{color:var(--tone-a9bac8)}
+body.dark-theme .report-nav a:hover{background:var(--tone-2a3946);color:var(--tone-dbe8f2)}
+body.dark-theme .report-nav a[aria-current=page]{background:var(--tone-324352);color:var(--tone-dbe8f2)}
+body.dark-theme thead th{background:var(--tone-202b35);color:var(--tone-a9bac8)}
+body.dark-theme th,body.dark-theme td{border-color:var(--tone-2b3743)}
+body.dark-theme th:first-child,body.dark-theme td:first-child{background:var(--tone-182029);color:var(--tone-dbe4ed)}
+body.dark-theme thead th:first-child{background:var(--tone-202b35)}
+body.dark-theme tbody tr:hover td{background:var(--tone-202b35)}
+body.dark-theme .chart-controls{background:var(--tone-202b35);border-color:var(--tone-2b3743)}
+body.dark-theme .chart-controls label{color:var(--tone-a9bac8)}
+body.dark-theme .chart-controls select,body.dark-theme .theme-choice select{background:var(--tone-182029);border-color:var(--tone-3a4a59);color:var(--tone-dbe4ed)}
+body.dark-theme .chart-card{border-color:var(--tone-344250);background:var(--tone-1b252e)}
+body.dark-theme .chart-card h3{color:var(--tone-cbd7e1)}
+body.dark-theme .axis-label{fill:var(--tone-9daebb)}
+body.dark-theme .missing{color:var(--tone-728291)}
+body.dark-theme dialog{background:var(--tone-182029);color:var(--tone-dbe4ed)}
+body.dark-theme dialog p{color:var(--tone-b6c5d1)}
+body.dark-theme .theme-settings-button{background:transparent;color:var(--tone-718392)}
+body.dark-theme .theme-settings-button:hover,body.dark-theme .theme-settings-button:focus-visible{background:var(--tone-24313d);color:var(--tone-dbe8f2)}
 
 body.dark-theme .sidebar-logo img{filter:brightness(0) invert(.88)}

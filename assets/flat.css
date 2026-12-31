@@ -1,13 +1,13 @@
-body.flat-theme{background:#fff}
+body.flat-theme{background:var(--surface)}
 body.flat-theme main{min-height:100vh;margin:0;padding:0;grid-template-columns:240px minmax(0,1fr);gap:0}
-body.flat-theme aside,body.flat-theme .report{border:0;border-radius:0;box-shadow:none;background:#fff}
-body.flat-theme aside{border-right:1px solid #e1e6ec;padding:22px 20px}
+body.flat-theme aside,body.flat-theme .report{border:0;border-radius:0;box-shadow:none;background:var(--surface)}
+body.flat-theme aside{border-right:1px solid var(--border);padding:22px 20px}
 body.flat-theme .report-heading{padding:22px 28px}
-body.flat-theme .chart-controls{border-top:1px solid #edf0f4;border-bottom:1px solid #edf0f4}
+body.flat-theme .chart-controls{border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
 body.flat-theme .charts{padding:0 28px;gap:0}
 body.flat-theme .chart-card,body.flat-theme .comparison-chart,body.flat-theme .growth-chart{border:0;border-radius:0;box-shadow:none;background:transparent;padding-left:0;padding-right:0}
-body.flat-theme .chart-card{padding-top:20px;padding-bottom:20px;border-bottom:1px solid #edf0f4}
+body.flat-theme .chart-card{padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--border-subtle)}
 body.flat-theme .comparison-chart,body.flat-theme .growth-chart{padding-top:20px;padding-bottom:20px}
 body.flat-theme .growth-table-wrap{border-radius:0}
-body.dark-theme.flat-theme aside{border-right-color:#2b3743}
-body.dark-theme.flat-theme .chart-controls,body.dark-theme.flat-theme .chart-card{border-color:#2b3743}
+body.dark-theme.flat-theme aside{border-right-color:var(--tone-2b3743)}
+body.dark-theme.flat-theme .chart-controls,body.dark-theme.flat-theme .chart-card{border-color:var(--tone-2b3743)}

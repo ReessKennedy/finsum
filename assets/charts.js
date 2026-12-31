@@ -54,7 +54,7 @@ function renderComparison(selected){
 }
 function renderGrowth(selected,filtered,start,end){
  const width=900,height=340,left=58,right=18,top=26,bottom=38,plotW=width-left-right,plotH=height-top-bottom;
- const colors=['#245e86','#27946f','#b06a2c','#8a5ea8','#c04d55','#517c68','#8d7b3d','#3d7f96'];
+ const colors=Array.from({length:8},(_,index)=>`var(--growth-series-${index+1})`);
  const series=selected.map((key,index)=>{let amount=100,started=false;const points=[];for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value)){if(started)points.push(null);started=false;continue;}if(!started){amount=100;started=true;}amount*=1+value/100;points.push({year:Number(row.title),amount});}return {key,name:names[key]||key.replaceAll('_',' '),points,color:colors[index%colors.length]};});
  const all=series.flatMap(item=>item.points.filter(Boolean).map(point=>point.amount));
  if(!all.length){$('message').textContent='No complete data is available for the selected period.';return;}
@@ -64,7 +64,7 @@ function renderGrowth(selected,filtered,start,end){
  const heading=document.createElement('h3');heading.textContent=`Growth of $100 · ${start}–${end}`;card.append(heading);
  const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}card.append(legend);
  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected measures from ${start} to ${end}`});
- for(const amount of [max,100,min]){const pos=y(amount);const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:amount===100?'#647b8d':'#e1e7ed','stroke-width':amount===100?1.2:1});svg.append(line);const label=el('text',{x:left-8,y:Math.max(12,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);}
+ for(const amount of [max,100,min]){const pos=y(amount);const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:amount===100?'var(--chart-axis)':'var(--chart-grid)','stroke-width':amount===100?1.2:1});svg.append(line);const label=el('text',{x:left-8,y:Math.max(12,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);}
  const tickCount=Math.min(6,end-start+1),tickStep=(end-start)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),label=el('text',{x:x(year),y:height-8,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});label.textContent=year;svg.append(label);}
  for(const item of series){const segments=[];let segment=[];for(const point of item.points){if(point)segment.push(point);else if(segment.length){segments.push(segment);segment=[];}}if(segment.length)segments.push(segment);for(const segment of segments){const d=segment.map((point,index)=>`${index?'L':'M'}${x(point.year)},${y(point.amount)}`).join(' ');svg.append(el('path',{d,fill:'none',stroke:item.color,'stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'}));for(const point of segment){const circle=el('circle',{cx:x(point.year),cy:y(point.amount),r:3,fill:item.color,tabindex:'0','aria-label':`${item.name}, ${point.year}: $${format(point.amount)}`});bindTooltip(circle,`${item.name} · ${point.year}: $${format(point.amount)}`,'positive');svg.append(circle);}}}
  card.append(svg);$('charts').append(card);
@@ -75,7 +75,7 @@ function renderHeatmap(selected,start,end){
  const section=document.createElement('section');section.className='heatmap-section';
  const heading=document.createElement('h3');heading.textContent=`Annual percentage heatmap · ${start}–${end}`;section.append(heading);
  const legend=document.createElement('div');legend.className='heatmap-legend';
- for(const [label,color] of [['−50% or less','#b94a53'],['0%','#edf0f3'],['+50% or more','#258060']]){const item=document.createElement('span'),swatch=document.createElement('i');swatch.style.background=color;item.append(swatch,document.createTextNode(label));legend.append(item);}
+ for(const [label,color] of [['−50% or less','var(--heatmap-negative)'],['0%','var(--heatmap-neutral)'],['+50% or more','var(--heatmap-positive)']]){const item=document.createElement('span'),swatch=document.createElement('i');swatch.style.background=color;item.append(swatch,document.createTextNode(label));legend.append(item);}
  const missing=document.createElement('span');missing.innerHTML='<i class="heatmap-missing"></i>Missing';legend.append(missing);section.append(legend);
  const wrap=document.createElement('div');wrap.className='heatmap-scroll';wrap.tabIndex=0;wrap.setAttribute('aria-label','Annual percentage heatmap, scroll horizontally for more years');
  const table=document.createElement('table');table.className='heatmap-table';table.setAttribute('aria-label',heading.textContent);const thead=document.createElement('thead'),header=document.createElement('tr'),corner=document.createElement('th');corner.textContent='Measure';corner.scope='col';header.append(corner);
@@ -84,7 +84,7 @@ function renderHeatmap(selected,start,end){
  for(const key of selected){const tr=document.createElement('tr'),label=document.createElement('th');label.scope='row';label.textContent=names[key]||key.replaceAll('_',' ');tr.append(label);
   for(let year=start;year<=end;year++){const value=byYear.get(year)?.[key],valid=typeof value==='number'&&Number.isFinite(value),td=document.createElement('td'),cell=document.createElement('button');cell.type='button';cell.className='heatmap-cell';
    const text=`${label.textContent} · ${year}: ${valid?`${value>0?'+':''}${format(value)}%`:'No data'}`;cell.setAttribute('aria-label',text);
-   if(valid){const strength=Math.min(Math.abs(value)/50,1),base=[237,240,243],target=value<0?[185,74,83]:[37,128,96];cell.style.backgroundColor=`rgb(${base.map((v,i)=>Math.round(v+(target[i]-v)*strength)).join(',')})`;if(value===0){cell.textContent='0';cell.style.color='#536779';}}
+   if(valid){const strength=Math.min(Math.abs(value)/50,1)*100,target=value<0?'var(--heatmap-negative)':'var(--heatmap-positive)';cell.style.backgroundColor=`color-mix(in srgb, ${target} ${strength}%, var(--heatmap-neutral))`;if(value===0){cell.textContent='0';cell.style.color='var(--heatmap-zero-text)';}}
    else{cell.classList.add('heatmap-missing');cell.textContent='—';}
    bindTooltip(cell,text,valid&&value!==0?(value<0?'negative':'positive'):'');cell.addEventListener('click',()=>{const box=cell.getBoundingClientRect();showTooltip(cell,text,box.left,box.top,valid&&value!==0?(value<0?'negative':'positive'):'');});td.append(cell);tr.append(td);
   }body.append(tr);
@@ -123,9 +123,9 @@ function render(){
   const scaledMin=transform(min), scaledMax=transform(max);
   const y=v=>top+(scaledMax-transform(v))/(scaledMax-scaledMin)*plotH, zero=y(0);
   const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`${names[key]||key}: annual figures from ${start} to ${end}`});
-  for(const [val,pos] of [[max,top],[0,zero],[min,top+plotH]]) {if(val===0&&(zero===top||zero===top+plotH))continue;const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:'#647b8d','stroke-width':1.2});svg.append(line);const t=el('text',{x:left-8,y:Math.max(10,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});t.textContent=`${format(val)}%`;svg.append(t);}
+  for(const [val,pos] of [[max,top],[0,zero],[min,top+plotH]]) {if(val===0&&(zero===top||zero===top+plotH))continue;const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:'var(--chart-axis)','stroke-width':1.2});svg.append(line);const t=el('text',{x:left-8,y:Math.max(10,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});t.textContent=`${format(val)}%`;svg.append(t);}
   const span=end-start+1,step=plotW/span, barWidth=Math.max(1,step*.72);
-  for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value))continue;const x=left+(Number(row.title)-start)*step+(step-barWidth)/2, pos=y(value), tooltipText=`${row.title}: ${format(value)}%`;const rect=el('rect',{x,y:Math.min(pos,zero),width:barWidth,height:Math.max(1,Math.abs(pos-zero)),fill:value<0?'#c66068':'#27946f',tabindex:'0','aria-label':tooltipText});bindTooltip(rect,tooltipText,value<0?'negative':'positive');svg.append(rect);}
+  for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value))continue;const x=left+(Number(row.title)-start)*step+(step-barWidth)/2, pos=y(value), tooltipText=`${row.title}: ${format(value)}%`;const rect=el('rect',{x,y:Math.min(pos,zero),width:barWidth,height:Math.max(1,Math.abs(pos-zero)),fill:value<0?'var(--chart-negative)':'var(--chart-positive)',tabindex:'0','aria-label':tooltipText});bindTooltip(rect,tooltipText,value<0?'negative':'positive');svg.append(rect);}
   const tickCount=Math.min(6,span), tickStep=(span-1)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),x=left+(year-start)*step;const t=el('text',{x,y:height-5,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});t.textContent=year;svg.append(t);}
   card.append(svg);$('charts').append(card);
  }
