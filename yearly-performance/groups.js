@@ -64,3 +64,23 @@ function setupThemeSettings() {
   choice.addEventListener('change', () => apply(choice.value));
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
+
+function setupChartInfo() {
+  const help = document.querySelector('.chart-help');
+  const title = document.querySelector('.report-heading h2');
+  if (!help || !title || document.getElementById('chart-info-dialog')) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'info-button chart-info-button';
+  button.setAttribute('aria-label', 'About chart controls');
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+  title.append(' ', button);
+  const dialog = document.createElement('dialog');
+  dialog.id = 'chart-info-dialog';
+  dialog.innerHTML = `<div class="dialog-heading"><h2>Chart controls</h2><button type="button" aria-label="Close chart information">×</button></div><p>${help.textContent}</p>`;
+  document.body.append(dialog);
+  help.hidden = true;
+  button.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+}
