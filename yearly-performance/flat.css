@@ -1,0 +1,6 @@
+body.flat-theme{background:#fff}
+body.flat-theme main{min-height:100vh;margin:0;padding:0;grid-template-columns:240px minmax(0,1fr);gap:0}
+body.flat-theme aside,body.flat-theme .report{border:0;border-radius:0;box-shadow:none;background:#fff}
+body.flat-theme aside{border-right:1px solid #e1e6ec;padding:22px 20px}
+body.flat-theme .report-heading{padding:22px 28px}
+body.flat-theme .chart-controls{border-top:1px solid #edf0f4}
