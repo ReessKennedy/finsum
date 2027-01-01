@@ -80,6 +80,10 @@ body.dark-theme .report .unified-header{
 .report .header-options>summary::-webkit-details-marker{display:none}
 .report .header-options>summary::after{content:'⌄';margin-left:8px}
 .report .header-options-panel{display:flex;align-items:center;gap:16px}
+.report .header-options-panel .advanced-controls[hidden]{display:none}
+.report .timeline-header .header-tools{flex:1 1 0;flex-wrap:wrap;gap:12px}
+.report .timeline-header .report-heading{flex:0 1 26%}
+.report .timeline-header .header-tools>.chart-controls{flex-shrink:0}
 .report .header-options-panel .chart-controls{flex-wrap:nowrap}
 .report .options-collapsed .header-options>summary{display:block}
 .report .options-collapsed .header-options:not([open]) .header-options-panel{display:none}

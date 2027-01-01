@@ -39,17 +39,29 @@
  const heading=document.querySelector('.report-heading');header.prepend(heading);
  const tools=document.createElement('div');tools.className='header-tools';header.append(tools);tools.append(nav);
  const options=document.createElement('details');options.className='header-options';
- const summary=document.createElement('summary');summary.textContent='Options';options.append(summary);
+ const summary=document.createElement('summary');summary.textContent='More';options.append(summary);
  const panel=document.createElement('div');panel.className='header-options-panel';options.append(panel);tools.append(options);
  for(const node of [...header.children])if(node!==heading&&node!==tools)panel.append(node);
+ const advanced=document.createElement('div');advanced.className='chart-controls advanced-controls';
+ if(controls){
+   for(const id of ['scale','spacing'])advanced.append(document.getElementById(id).closest('label'));
+   panel.append(advanced);
+ }
  let collapsed;
  const fitHeader=()=>{
+   const timeline=document.getElementById('chart-view')?.value==='timeline';
+   header.classList.toggle('timeline-header',timeline);
+   if(controls){
+     const destination=timeline?tools:panel;
+     if(controls.parentElement!==destination)destination.insertBefore(controls,timeline?options:panel.firstChild);
+     advanced.hidden=!timeline;
+   }
    const previousOpen=options.open;
    options.open=true;
    panel.style.cssText='position:absolute;visibility:hidden;width:max-content;max-width:none';
    const needed=panel.scrollWidth+nav.scrollWidth+heading.scrollWidth+70;
    panel.style.cssText='';
-   const next=header.clientWidth<needed;
+   const next=timeline||header.clientWidth<needed;
    header.classList.toggle('options-collapsed',next);
    options.open=next?(collapsed===next?previousOpen:false):true;
    collapsed=next;
