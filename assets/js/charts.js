@@ -62,11 +62,10 @@ function renderGrowth(selected,filtered,start,end){
  const max=Math.max(100,...all),min=Math.min(0,...all),range=max-min||1;
 
  const card=document.createElement('article');card.className='growth-chart';card.setAttribute('aria-label',`Growth of $100 from ${start} to ${end}`);
- const years=end-start+1,overview=document.createElement('section');overview.className='growth-overview';overview.innerHTML=`<h2>Growth of <span class="growth-overview-value">$100</span> over <span class="growth-overview-value">${years} yrs</span> for <span class="growth-overview-value">${selected.length}</span> investment area options</h2>`;
  const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}
  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected metrics from ${start} to ${end}`});
  const defs=el('defs'),arrow=el('marker',{id:'growth-callout-arrow',viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:6,markerHeight:6,orient:'auto',markerUnits:'userSpaceOnUse'});arrow.append(el('path',{d:'M0 0L8 4L0 8Z',fill:'context-stroke'}));defs.append(arrow);svg.append(defs);
- card.append(svg,legend);$('charts').append(overview,card);
+ card.append(svg,legend);$('charts').append(card);
  const left=0,plotW=width-left-right;
  legend.style.marginLeft=`${left/width*100}%`;
  const x=year=>left+(year-start)/(end-start||1)*plotW, y=amount=>top+(max-amount)/range*plotH;
