@@ -63,11 +63,11 @@ function renderGrowth(selected,filtered,start,end){
 
  const card=document.createElement('article');card.className='growth-chart';card.setAttribute('aria-label',`Growth of $100 from ${start} to ${end}`);
  const heading=document.createElement('h3');heading.textContent=`Growth of $100 · ${start}–${end}`;card.append(heading);
- const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}card.append(legend);
+ const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}
  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected metrics from ${start} to ${end}`});
  // Measure the actual SVG labels before sizing the plot gutter; large dollar
  // amounts must stay inside the same content inset as the heading and legend.
- card.append(svg);$('charts').append(card);
+ card.append(svg,legend);$('charts').append(card);
  const axisLabels=[max,100,min].map(amount=>{const label=el('text',{class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);return label;});
  const left=Math.max(58,...axisLabels.map(label=>Math.ceil(label.getComputedTextLength())+8)),plotW=width-left-right;
  axisLabels.forEach(label=>label.remove());
