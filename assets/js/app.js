@@ -1,6 +1,6 @@
 'use strict';
 document.title = 'Key Economic Measures (1921-Present)';
-document.querySelector('.report-heading h2').innerHTML = '<span class="title-main">Key Economic Measures</span> <span class="title-period">(1921-Present)</span>';
+document.querySelector('.report-heading h2').innerHTML = '<span class="title-main">Table view</span>';
 setupThemeSettings();
 const names = {s_and_p:'S&P 500', nasdaq:'Nasdaq', russell_2000:'Russell 2000', dow_jones:'Dow Jones', ft_wilshire_5000:'FT Wilshire 5000', msci_eafe:'MSCI EAFE', us_10_year_treasury:'US 10-year Treasury', btc:'Bitcoin', Gold:'Gold', dxy:'US Dollar Index', us_reits:'US REITs', eth:'Ethereum', xrp:'XRP', copper:'Copper', silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'US Energy Equities',us_technology:'US Technology',us_healthcare:'US Healthcare',us_financials:'US Financials',us_materials:'US Materials',us_communication_services:'US Communication Services',us_consumer_discretionary:'US Consumer Discretionary',us_consumer_staples:'US Consumer Staples',us_utilities:'US Utilities',us_industrials:'US Industrials'};
 const descriptions = {
@@ -38,6 +38,7 @@ function render() {
     }
   }
   const selected = keys.filter(k => visible.has(k));
+  updateReportHeading('table', selected.length, Number($('table-from').value), Number($('table-to').value));
   const header = document.createElement('tr');
   for (const key of [null, ...selected]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = key === null ? 'Year' : (shortNames[key] || names[key] || key.replaceAll('_', ' ')); if (key) { const button = document.createElement('button'); button.type = 'button'; button.className = 'info-button'; button.setAttribute('aria-label', `About ${names[key] || key}`); button.textContent = 'ⓘ'; button.addEventListener('click', () => { $('metric-title').textContent = names[key] || key.replaceAll('_', ' '); $('metric-description').textContent = descriptions[key] || 'No description is available for this metric yet.'; $('metric-dialog').showModal(); }); th.append(' ', button); } header.append(th); }
   $('table-head').replaceChildren(header);

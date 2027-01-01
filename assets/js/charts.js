@@ -1,6 +1,6 @@
 'use strict';
 document.title='Key Economic Measures (1921-Present)';
-document.querySelector('.report-heading h2').innerHTML='<span class="title-main">Key Economic Measures</span> <span class="title-period">(1921-Present)</span>';
+document.querySelector('.report-heading h2').innerHTML='<span class="title-main">Timeline</span>';
 setupThemeSettings();
 setupChartInfo();
 const heatmapHelp=document.createElement('p');heatmapHelp.textContent='The heatmap compares selected measures across years. Green indicates positive percentages, red negative percentages, and a neutral cell means zero. Hatched cells mean missing data. Color intensity uses the same scale for every measure and saturates at ±50% to keep outliers from washing out the rest. Hover, focus, or tap a cell for its exact percentage. These are the exported measures and may use different return conventions.';document.getElementById('chart-info-dialog').append(heatmapHelp);
@@ -98,7 +98,6 @@ function render(){
  document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
  $('chart-columns-label').hidden=comparison||growth||heatmap;
  document.querySelectorAll('[data-report-view]').forEach(link=>{if(link.dataset.reportView===view)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- document.getElementById('view-description').textContent=({timeline:'Percentage timeline · Annual returns by metric',comparison:'Comparison · Annual returns across metrics',growth:'Growth of $100 · Compounded annual returns',heatmap:'Heatmap · Annual returns at a glance'})[view];
  $('charts').classList.toggle('heatmap-mode',heatmap);
  $('charts').classList.toggle('comparison-mode',comparison);
  $('charts').classList.toggle('growth-mode',growth);
@@ -107,6 +106,7 @@ function render(){
  const start=Number($('from-year').value),end=Number($('to-year').value); $('charts').replaceChildren();
  $('message').textContent='';
  const selected=keys.filter(k=>visible.has(k)), filtered=rows.filter(r=>Number(r.title)>=start&&Number(r.title)<=end);
+ updateReportHeading(view,selected.length,start,end,Number($('comparison-year').value));
  if(!selected.length){$('message').textContent='Select at least one metric to display charts.';return;}
  if(comparison){renderComparison(selected);return;}
  if(start>end){$('message').textContent='Choose a starting year no later than the ending year.';return;}
