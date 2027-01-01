@@ -22,6 +22,9 @@ body.flat-theme aside .sidebar-topbar{height:52px;margin-top:-22px;margin-bottom
 aside .sidebar-logo img{width:82px;height:auto}
 aside .theme-settings-button{padding:3px;display:inline-flex;align-items:center;justify-content:center}
 aside .theme-settings-button svg{width:16px;height:16px}
+body.dark-theme{--settings-icon:var(--tone-718392);--settings-icon-hover:var(--tone-dbe8f2)}
+body .report :is(.info-button,.chart-info-button){color:var(--settings-icon)}
+body .report :is(.info-button,.chart-info-button):is(:hover,:focus-visible){color:var(--settings-icon-hover)}
 aside .column-list label{font-size:12px}
 aside .column-list .filter-group{font-size:11px}
 @media(max-width:900px){.report .view-nav{gap:12px;flex-wrap:wrap}.report .unified-header .chart-controls{flex-shrink:1}}
