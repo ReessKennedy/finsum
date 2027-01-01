@@ -11,7 +11,7 @@ setupChartColumns();
 wrapReportSelects();
 const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='chart-share-button';shareButton.textContent='Copy link';shareButton.title='Copy a link to this chart view';
 shareButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);shareButton.textContent='Copied!';setTimeout(()=>shareButton.textContent='Copy link',1800);}catch{shareButton.textContent='Copy from address bar';setTimeout(()=>shareButton.textContent='Copy link',2500);}});
-document.querySelector('.unified-header').append(shareButton);
+document.querySelector('.header-options-panel').append(shareButton);
 let rows=[], keys=[], visible=new Set();
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 const tooltip=document.createElement('div');tooltip.className='chart-tooltip';tooltip.hidden=true;document.body.append(tooltip);

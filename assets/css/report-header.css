@@ -67,3 +67,22 @@ body.dark-theme .report .unified-header{
 .report .unified-header select option{background:var(--header-surface);color:var(--header-value)}
 .report .unified-header .chart-share-button{background:transparent;border-color:var(--header-border);color:var(--header-muted)}
 .report .unified-header .chart-share-button:hover{background:var(--header-surface);color:var(--header-text)}
+
+/* Report identity and tools share one responsive header. */
+.report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px 16px}
+.report .unified-header .report-heading{padding:0;margin:0;flex:1 1 26%;min-width:220px;display:block}
+.report .unified-header .report-heading>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow:visible;white-space:normal}
+.report .unified-header .report-subtitle{font-size:11px}
+.report .header-tools{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:1 1 65%;min-width:0}
+.report .unified-header .view-nav{min-height:44px;gap:16px;flex-wrap:wrap;flex-shrink:1}
+.report .header-options{flex:none}
+.report .header-options>summary{display:none;cursor:pointer;font-size:12px;color:var(--header-value);padding:8px;border:1px solid var(--header-border);border-radius:5px;list-style:none}
+.report .header-options>summary::-webkit-details-marker{display:none}
+.report .header-options>summary::after{content:'⌄';margin-left:8px}
+.report .header-options-panel{display:flex;align-items:center;gap:16px}
+.report .header-options-panel .chart-controls{flex-wrap:nowrap}
+.report .options-collapsed .header-options>summary{display:block}
+.report .options-collapsed .header-options:not([open]) .header-options-panel{display:none}
+.report .options-collapsed .header-options-panel{position:absolute;z-index:20;right:12px;top:calc(100% - 2px);max-width:calc(100% - 24px);padding:16px;background:var(--header-surface);border:1px solid var(--header-border);border-radius:6px;box-shadow:0 8px 24px #0002;flex-wrap:wrap}
+.report .options-collapsed .header-options-panel :is(.chart-controls,.table-year-range){padding:0;border:0;flex-wrap:wrap}
+@media(max-width:700px){.report .header-tools{flex-basis:100%;justify-content:space-between}.report .unified-header .view-nav{gap:12px}.report .unified-header .report-heading{min-width:0}}
