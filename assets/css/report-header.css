@@ -72,7 +72,7 @@ body.dark-theme .report .unified-header{
 .report .unified-header .chart-share-button:hover{background:var(--header-surface);color:var(--header-text)}
 
 /* Shared report insets: adjust here to move titles and content together. */
-.report{--report-inline-padding:38px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface)}
+.report{--report-inline-padding:26px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface)}
 body.flat-theme .report{--report-card-border:0px}
 body.dark-theme .report{--table-header-background:var(--tone-182029)}
 body .report>.report-body>.table-wrap>table thead th{background:var(--table-header-background);border-top:0}
