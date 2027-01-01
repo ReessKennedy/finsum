@@ -54,7 +54,7 @@ function renderComparison(selected){
  $('charts').append(chart);
 }
 function renderGrowth(selected,filtered,start,end){
- const width=900,height=340,right=18,top=26,bottom=38,plotH=height-top-bottom;
+ const width=900,height=340,right=18,top=0,bottom=38,plotH=height-top-bottom;
  const colors=Array.from({length:8},(_,index)=>`var(--growth-series-${index+1})`);
  const series=selected.map((key,index)=>{let amount=100,started=false;const points=[];for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value)){if(started)points.push(null);started=false;continue;}if(!started){amount=100;started=true;}amount*=1+value/100;points.push({year:Number(row.title),amount});}return {key,name:names[key]||key.replaceAll('_',' '),points,color:colors[index%colors.length]};});
  const all=series.flatMap(item=>item.points.filter(Boolean).map(point=>point.amount));
