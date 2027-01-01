@@ -118,7 +118,7 @@ body .report>.charts.growth-mode .growth-table thead th{background:transparent;b
 body .report>.charts.growth-mode .growth-table thead th span{display:block;line-height:1.05}
 body .report>.charts.growth-mode .growth-table :is(th,td):first-child{width:auto;max-width:110px;overflow:hidden;text-overflow:ellipsis}
 body .report>.charts.growth-mode .growth-table abbr{text-decoration:none}
-@media(min-width:1200px){body .report>.charts.growth-mode{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:18px}body .report>.charts.growth-mode>.growth-summary{margin-top:12px;padding-left:0}}
+@media(min-width:1200px){body .report>.charts.growth-mode{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);column-gap:9px;row-gap:18px}body .report>.charts.growth-mode>.growth-summary{margin-top:12px;padding-left:0}}
 body .report .chart-card h3{margin-left:0}
 body .report:has(.timeline-header) .chart-card{border:0;border-radius:0}
 .report .unified-header .report-heading{padding:0;margin:0;flex:1 1 26%;min-width:220px;display:block}
