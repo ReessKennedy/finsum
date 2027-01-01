@@ -24,7 +24,7 @@ const descriptions = {
 };
 const shortNames = {ft_wilshire_5000:'WSHIRE 5000', russell_2000:'Russ 2000', us_10_year_treasury:'US 10-year', bloomberg_us_aggregate:'US Aggregate', us_3_month_treasury_bill:'3-month T-bills', dxy:'DXY', us_energy_equities:'Energy Equities', us_technology:'Technology', us_healthcare:'Healthcare', us_financials:'Financials', us_materials:'Materials', us_communication_services:'Communication', us_consumer_discretionary:'Cons Dis', us_consumer_staples:'Cons Staples', us_utilities:'Utilities', us_industrials:'Industrials'};
 const $ = id => document.getElementById(id);
-let rows = [], keys = [], visible = new Set();
+let rows = [], keys = [], visible = new Set(), selectedYear = null;
 // Triangle icons adapted from Lucide (ISC license): https://lucide.dev/license
 const icon = direction => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${direction === 'up' ? 'M12 3 2 21h20L12 3z' : 'M12 21 2 3h20L12 21z'}"/></svg>`;
 function render() {
@@ -44,9 +44,14 @@ function render() {
   const header = document.createElement('tr');
   for (const key of [null, ...selected]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = key === null ? 'Year' : (shortNames[key] || names[key] || key.replaceAll('_', ' ')); if (key) { const button = document.createElement('button'); button.type = 'button'; button.className = 'info-button'; button.setAttribute('aria-label', `About ${names[key] || key}`); button.textContent = 'ⓘ'; button.addEventListener('click', () => { $('metric-title').textContent = names[key] || key.replaceAll('_', ' '); $('metric-description').textContent = descriptions[key] || 'No description is available for this metric yet.'; $('metric-dialog').showModal(); }); th.append(' ', button); } header.append(th); }
   $('table-head').replaceChildren(header);
+  const filteredRows = rows.filter(row => Number(row.title) >= Number($('table-from')?.value || 0) && Number(row.title) <= Number($('table-to')?.value || Infinity));
+  if (selectedYear !== null && !filteredRows.some(row => Number(row.title) === selectedYear)) closeYearComparison();
   const fragment = document.createDocumentFragment();
-  for (const row of rows.filter(row => Number(row.title) >= Number($('table-from')?.value || 0) && Number(row.title) <= Number($('table-to')?.value || Infinity))) {
-    const tr = document.createElement('tr'), year = document.createElement('td'); year.textContent = row.title; tr.append(year);
+  for (const row of filteredRows) {
+    const tr = document.createElement('tr'); tr.className = 'table-data-row'; tr.tabIndex = 0; tr.setAttribute('aria-label', `Compare metrics in ${row.title}`); tr.setAttribute('aria-pressed', String(Number(row.title) === selectedYear));
+    tr.addEventListener('click', () => openYearComparison(Number(row.title)));
+    tr.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openYearComparison(Number(row.title)); } });
+    const year = document.createElement('td'); year.textContent = row.title; tr.append(year);
     for (const key of selected) {
       const td = document.createElement('td'), val = row[key];
       if (typeof val !== 'number' || !Number.isFinite(val)) { td.textContent = '—'; td.className = 'missing'; }
@@ -56,6 +61,21 @@ function render() {
     fragment.append(tr);
   }
   $('table-body').replaceChildren(fragment);
+  if (selectedYear !== null) renderYearComparison(selectedYear);
+}
+function closeYearComparison() { selectedYear = null; $('year-comparison-panel').hidden = true; document.querySelector('main').classList.remove('year-comparison-open'); document.querySelectorAll('.table-data-row[aria-pressed="true"]').forEach(row => row.setAttribute('aria-pressed', 'false')); }
+function openYearComparison(year) { selectedYear = year; $('year-comparison-panel').hidden = false; document.querySelector('main').classList.add('year-comparison-open'); document.querySelectorAll('.table-data-row').forEach(row => row.setAttribute('aria-pressed', String(row.getAttribute('aria-label') === `Compare metrics in ${year}`))); renderYearComparison(year); }
+function renderYearComparison(year) {
+  const row = rows.find(item => Number(item.title) === year), selected = keys.filter(key => visible.has(key)); if (!row) return;
+  $('year-comparison-summary').textContent = `${year} · ${selected.length} selected ${selected.length === 1 ? 'metric' : 'metrics'}`;
+  const container = $('year-comparison-chart'); container.replaceChildren();
+  if (!selected.length) { const empty = document.createElement('p'); empty.className = 'chart-empty'; empty.textContent = 'Select at least one metric to display the comparison.'; container.append(empty); return; }
+  const entries = selected.map(key => ({name: names[key] || key.replaceAll('_', ' '), value: row[key]}));
+  entries.sort((a, b) => { const av = typeof a.value === 'number' && Number.isFinite(a.value), bv = typeof b.value === 'number' && Number.isFinite(b.value); return av && bv ? b.value - a.value : av ? -1 : bv ? 1 : a.name.localeCompare(b.name); });
+  const extent = Math.max(1, ...entries.map(entry => typeof entry.value === 'number' && Number.isFinite(entry.value) ? Math.abs(entry.value) : 0));
+  const chart = document.createElement('div'); chart.className = 'comparison-chart comparison-chart-panel'; chart.setAttribute('aria-label', `Selected metrics in ${year}, sorted from highest to lowest`); const heading = document.createElement('h3'); heading.textContent = `${year} annual comparison`; chart.append(heading);
+  for (const {name, value} of entries) { const valid = typeof value === 'number' && Number.isFinite(value), item = document.createElement('div'); item.className = 'comparison-row'; const label = document.createElement('span'); label.className = 'comparison-name'; label.textContent = name; const track = document.createElement('span'); track.className = 'comparison-track'; if (valid) { const bar = document.createElement('span'); bar.className = `comparison-bar ${value < 0 ? 'comparison-negative' : 'comparison-positive'}`; bar.style.width = `${Math.abs(value) / extent * 50}%`; bar.style.left = value < 0 ? `${50 - Math.abs(value) / extent * 50}%` : '50%'; track.append(bar); } const amount = document.createElement('span'); amount.className = 'comparison-value'; amount.textContent = valid ? `${value > 0 ? '+' : ''}${new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(value)}%` : '—'; item.append(label, track, amount); chart.append(item); }
+  container.append(chart);
 }
 function scheduleSave() {
   try { reportSettings.set('visibleColumns', keys.filter(k => visible.has(k))); $('save-status').textContent = 'Column selection saved.'; }
@@ -63,6 +83,7 @@ function scheduleSave() {
 }
 $('close-dialog').addEventListener('click', () => $('metric-dialog').close());
 $('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
+$('close-year-comparison').addEventListener('click', closeYearComparison);
 $('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
 (async () => { try {
   const response = await fetch('../../../data/yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
