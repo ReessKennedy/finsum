@@ -28,3 +28,40 @@ aside .column-list .filter-group{font-size:11px}
 .report .table-year-range label{display:flex;flex-direction:column;font-size:10px;color:var(--text-muted)}
 .report .table-year-range select{font-family:inherit;font-weight:500;font-size:12px;color:var(--text-secondary);background:transparent;border:0;cursor:pointer}
 .report .unified-header .table-year-range + .chart-share-button{margin-left:auto}
+
+/* Header colors follow the active report theme, including Mike Mode. */
+.report .unified-header{
+  --header-surface:var(--surface);
+  --header-text:var(--text-primary);
+  --header-value:var(--text-secondary);
+  --header-muted:var(--text-muted);
+  --header-border:var(--border);
+  background:var(--header-surface);color:var(--header-value);
+}
+body.dark-theme .report .unified-header{
+  --header-surface:var(--tone-182029);
+  --header-text:var(--tone-dbe4ed);
+  --header-value:var(--tone-cbd7e1);
+  --header-muted:var(--tone-91a3b4);
+  --header-border:var(--tone-344250);
+}
+.report .unified-header{border-bottom-color:var(--header-border)}
+.report .unified-header .view-nav a{color:var(--header-muted)}
+.report .unified-header .view-nav a:hover,.report .unified-header .view-nav a[aria-current=page]{color:var(--header-text)}
+.report .unified-header .chart-controls,.report .unified-header .table-year-range{border-left-color:var(--header-border);background:transparent}
+.report .unified-header .chart-controls label:not(:has(#chart-view)),.report .unified-header .table-year-range label{
+  position:relative;align-items:flex-start;gap:0;padding:0;color:var(--header-muted);line-height:12px;
+}
+.report .unified-header select{
+  appearance:none;-webkit-appearance:none;display:block;margin:0;padding:0 14px 0 0;
+  border:0;border-radius:0;background:transparent;color:var(--header-value);
+  font-family:inherit;font-size:12px;font-weight:500;line-height:18px;text-align:left;text-indent:0;cursor:pointer;
+}
+.report .unified-header label:has(select):not(:has(#chart-view))::after{
+  content:"";position:absolute;right:2px;bottom:8px;width:5px;height:5px;
+  border-right:1.5px solid var(--header-muted);border-bottom:1.5px solid var(--header-muted);
+  transform:rotate(45deg);pointer-events:none;
+}
+.report .unified-header select option{background:var(--header-surface);color:var(--header-value)}
+.report .unified-header .chart-share-button{background:transparent;border-color:var(--header-border);color:var(--header-muted)}
+.report .unified-header .chart-share-button:hover{background:var(--header-surface);color:var(--header-text)}
