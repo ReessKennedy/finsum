@@ -32,21 +32,23 @@ aside .column-list .filter-group{font-size:11px}
 .report .table-year-range{display:flex;align-items:center;gap:8px;padding-left:20px;border-left:1px solid var(--border)}
 .report .unified-header .table-year-range + .chart-share-button{margin-left:auto}
 
-/* Header colors follow the active report theme, including Mike Mode. */
-.report .unified-header{
+/* Report colors are shared by the header and Growth overview below it. */
+.report{
   --header-surface:var(--surface);
   --header-text:var(--text-primary);
   --header-value:var(--text-secondary);
   --header-muted:var(--text-muted);
   --header-border:var(--border);
-  background:var(--header-surface);color:var(--header-value);
 }
-body.dark-theme .report .unified-header{
+body.dark-theme .report{
   --header-surface:var(--tone-182029);
   --header-text:var(--tone-dbe4ed);
   --header-value:var(--tone-cbd7e1);
   --header-muted:var(--tone-91a3b4);
   --header-border:var(--tone-344250);
+}
+.report .unified-header{
+  background:var(--header-surface);color:var(--header-value);
 }
 .report .unified-header{border-bottom-color:var(--header-border)}
 .report .unified-header .view-nav a{color:var(--header-muted)}
