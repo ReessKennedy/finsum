@@ -71,6 +71,7 @@ function renderGrowth(selected,filtered,start,end){
  const axisLabels=[max,100,min].map(amount=>{const label=el('text',{class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);return label;});
  const left=Math.max(58,...axisLabels.map(label=>Math.ceil(label.getComputedTextLength())+8)),plotW=width-left-right;
  axisLabels.forEach(label=>label.remove());
+ legend.style.marginLeft=`${left/width*100}%`;
  const x=year=>left+(year-start)/(end-start||1)*plotW, y=amount=>top+(max-amount)/range*plotH;
  for(const amount of [...new Set([max,100])]){const pos=y(amount);const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:amount===100?'var(--chart-axis)':'var(--chart-grid)','stroke-width':amount===100?1.2:1});svg.append(line);const label=el('text',{x:left-8,y:Math.max(12,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);}
  const tickCount=Math.min(6,end-start+1),tickStep=(end-start)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),label=el('text',{x:x(year),y:height-bottom+12,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});label.textContent=year;svg.append(label);}
