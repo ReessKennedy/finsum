@@ -71,23 +71,28 @@ body.dark-theme .report .unified-header{
 .report .unified-header .chart-share-button{background:transparent;border-color:var(--header-border);color:var(--header-muted)}
 .report .unified-header .chart-share-button:hover{background:var(--header-surface);color:var(--header-text)}
 
-/* Report identity and tools share one responsive header. */
-.report{--report-inline-padding:8px;--table-header-background:var(--surface)}
+/* Shared report insets: adjust here to move titles and content together. */
+.report{--report-inline-padding:8px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface)}
+body.flat-theme .report{--report-card-border:0px}
 .report:has(>.report-body){--report-left-padding:12px}
 body.dark-theme .report{--table-header-background:var(--tone-182029)}
 body .report>.report-body>.table-wrap>table thead th{background:var(--table-header-background);border-top:0}
 .report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body{padding:0 var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body>.table-wrap>table :is(th,td):first-child{padding-left:0}
-/* Timeline card titles use the same inset as the report title. */
-body .report:has(.timeline-header)>.charts{padding-inline:0}
-body .report:has(.timeline-header) .chart-card{padding-inline:calc(var(--report-inline-padding) - 1px)}
-body.flat-theme .report:has(.timeline-header) .chart-card{padding-inline:var(--report-inline-padding)}
-body .report:has(.timeline-header) .chart-card h3{margin-left:0}
+/* Each chart section owns its inset, so nested wrappers never double it. */
+body .report>.charts{padding-inline:0}
+body .report>.charts>:is(.chart-card,.comparison-chart,.growth-chart){
+  padding-left:calc(var(--report-left-padding) - var(--report-card-border));
+  padding-right:calc(var(--report-inline-padding) - var(--report-card-border));
+}
+body .report>.charts>:is(.heatmap-section,.growth-summary){padding-left:var(--report-left-padding);padding-right:var(--report-inline-padding)}
+body .report .chart-card h3{margin-left:0}
 .report .unified-header .report-heading{padding:0;margin:0;flex:1 1 26%;min-width:220px;display:block}
 body .report .unified-header .report-heading{padding:0}
 .report .unified-header .report-heading>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow:visible;white-space:normal}
 .report .unified-header .report-subtitle{font-size:11px}
+.report .unified-header .report-dynamic-value{color:var(--header-value);font-weight:600}
 .report .header-tools{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:1 1 65%;min-width:0}
 .report .unified-header .view-nav{min-height:44px;gap:16px;flex-wrap:wrap;flex-shrink:1}
 .report .header-options{flex:none}

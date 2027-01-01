@@ -28,16 +28,16 @@ function updateSelectAll() {
 function updateReportHeading(view, count, start, end, year) {
   const titles = {table:'Table view', timeline:'Timeline', comparison:'Comparison', growth:'Growth of $100', heatmap:'Heatmap'};
   const title = titles[view];
-  const measureText = `${count} ${count === 1 ? 'metric' : 'metrics'} analyzed`;
+  const measureText = `<span class="report-dynamic-value">${count}</span> ${count === 1 ? 'metric' : 'metrics'} analyzed`;
   let period;
-  if (view === 'comparison') period = `in ${year}`;
+  if (view === 'comparison') period = `in <span class="report-dynamic-value">${year}</span>`;
   else if (start > end) period = 'Choose a valid year range';
   else {
     const years = end - start + 1;
-    period = `over ${years} ${years === 1 ? 'year' : 'years'}`;
+    period = `over <span class="report-dynamic-value">${years}</span> ${years === 1 ? 'year' : 'years'}`;
   }
   document.querySelector('.report-heading .title-main').textContent = title;
-  document.getElementById('view-description').textContent = start > end && view !== 'comparison' ? period : `${measureText} ${period}`;
+  document.getElementById('view-description').innerHTML = start > end && view !== 'comparison' ? period : `${measureText} ${period}`;
   document.title = `${title} — Key Economic Measures`;
 }
 
