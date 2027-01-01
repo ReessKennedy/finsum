@@ -72,9 +72,8 @@ body.dark-theme .report .unified-header{
 .report .unified-header .chart-share-button:hover{background:var(--header-surface);color:var(--header-text)}
 
 /* Shared report insets: adjust here to move titles and content together. */
-.report{--report-inline-padding:8px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface)}
+.report{--report-inline-padding:38px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface)}
 body.flat-theme .report{--report-card-border:0px}
-.report:has(>.report-body){--report-left-padding:12px}
 body.dark-theme .report{--table-header-background:var(--tone-182029)}
 body .report>.report-body>.table-wrap>table thead th{background:var(--table-header-background);border-top:0}
 .report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
@@ -110,4 +109,4 @@ body .report .unified-header .report-heading{padding:0}
 .report .options-collapsed .header-options:not([open]) .header-options-panel{display:none}
 .report .options-collapsed .header-options-panel{position:absolute;z-index:20;right:12px;top:calc(100% - 2px);max-width:calc(100% - 24px);padding:16px;background:var(--header-surface);border:1px solid var(--header-border);border-radius:6px;box-shadow:0 8px 24px #0002;flex-wrap:wrap}
 .report .options-collapsed .header-options-panel :is(.chart-controls,.table-year-range){padding:0;border:0;flex-wrap:wrap}
-@media(max-width:700px){.report .header-tools{flex-basis:100%;justify-content:space-between}.report .unified-header .view-nav{gap:12px}.report .unified-header .report-heading{min-width:0}}
+@media(max-width:700px){.report{--report-inline-padding:12px}.report .header-tools{flex-basis:100%;justify-content:space-between}.report .unified-header .view-nav{gap:12px}.report .unified-header .report-heading{min-width:0}}
