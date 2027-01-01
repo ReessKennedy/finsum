@@ -98,7 +98,7 @@ function render(){
  document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
  $('chart-columns-label').hidden=comparison||growth||heatmap;
  document.querySelectorAll('[data-report-view]').forEach(link=>{if(link.dataset.reportView===view)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- document.getElementById('view-description').textContent=({timeline:'Percentage timeline · Annual returns by metric',comparison:'Comparison · Annual returns across metrics',growth:'Growth of $100 · Compounded annual returns',heatmap:'Heat maps · Annual returns at a glance'})[view];
+ document.getElementById('view-description').textContent=({timeline:'Percentage timeline · Annual returns by metric',comparison:'Comparison · Annual returns across metrics',growth:'Growth of $100 · Compounded annual returns',heatmap:'Heatmap · Annual returns at a glance'})[view];
  $('charts').classList.toggle('heatmap-mode',heatmap);
  $('charts').classList.toggle('comparison-mode',comparison);
  $('charts').classList.toggle('growth-mode',growth);
