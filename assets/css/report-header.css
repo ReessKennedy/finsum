@@ -90,7 +90,7 @@ body .report>.charts>:is(.chart-card,.comparison-chart,.growth-chart){
 }
 body .report>.charts>:is(.heatmap-section,.growth-summary){padding-left:var(--report-left-padding);padding-right:var(--report-inline-padding)}
 body .report>.charts.growth-mode>.growth-summary{width:100%;margin-top:14px;min-width:0}
-body .report>.charts.growth-mode>.growth-overview{grid-column:1/-1;margin:16px 0 18px;padding:0 var(--report-inline-padding) 0 var(--report-left-padding)}
+body .report>.charts.growth-mode>.growth-overview{grid-column:1/-1;margin:16px 0 9px;padding:0 var(--report-inline-padding) 0 var(--report-left-padding)}
 body .report>.charts.growth-mode .growth-overview h2{display:block;max-width:none;margin:0;color:var(--header-muted);font-size:clamp(20px,3.3vw,49px);font-weight:500;letter-spacing:-.055em;line-height:.95;text-wrap:wrap}
 body .report>.charts.growth-mode .growth-overview-value{color:var(--header-value);font-weight:650}
 body .report>.charts.growth-mode .growth-overview-range{color:var(--header-muted);font-weight:400}
