@@ -79,7 +79,8 @@ body .report>.report-body>.table-wrap>table thead th{background:var(--table-head
 .report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body{padding:0 var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body>.table-wrap>table :is(th,td):first-child{padding-left:0}
-.report-footer{border-top:1px solid var(--header-border);margin-top:18px;padding:0 var(--report-inline-padding)}
+.report-footer{border-top:1px solid var(--border);margin-top:18px;padding:0 var(--report-inline-padding)}
+body.dark-theme .report-footer{border-top-color:var(--tone-344250)}
 .report-footer .note{margin:14px 0 18px}
 /* Each chart section owns its inset, so nested wrappers never double it. */
 body .report>.charts{padding-inline:0}
