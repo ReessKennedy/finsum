@@ -79,6 +79,11 @@ body .report>.report-body>.table-wrap>table thead th{background:var(--table-head
 .report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body{padding:0 var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body>.table-wrap>table :is(th,td):first-child{padding-left:0}
+/* Timeline card titles use the same inset as the report title. */
+body .report:has(.timeline-header)>.charts{padding-inline:0}
+body .report:has(.timeline-header) .chart-card{padding-inline:calc(var(--report-inline-padding) - 1px)}
+body.flat-theme .report:has(.timeline-header) .chart-card{padding-inline:var(--report-inline-padding)}
+body .report:has(.timeline-header) .chart-card h3{margin-left:0}
 .report .unified-header .report-heading{padding:0;margin:0;flex:1 1 26%;min-width:220px;display:block}
 body .report .unified-header .report-heading{padding:0}
 .report .unified-header .report-heading>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow:visible;white-space:normal}
