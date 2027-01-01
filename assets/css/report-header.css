@@ -5,11 +5,8 @@
 .report .view-nav a:hover,.report .view-nav a[aria-current=page]{color:var(--text-primary)}
 .report .view-nav a[aria-current=page]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}
 .report .view-nav svg{width:16px;height:16px;flex:none}
-.report .unified-header .chart-controls{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;min-width:0;overflow-x:auto;padding:0 0 0 20px;margin:0;border:0;border-left:1px solid var(--border);background:transparent}
+.report .unified-header .chart-controls{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;overflow-x:auto;padding:0 0 0 20px;margin:0;border:0;border-left:1px solid var(--border);background:transparent}
 .report .chart-controls label:has(#chart-view){display:none}
-.report .unified-header .chart-controls label{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;height:34px;padding:0 2px;white-space:nowrap;font-size:10px;color:var(--text-muted)}
-.report .unified-header .chart-controls label[hidden]{display:none}
-.report .unified-header .chart-controls select{font-size:12px;font-weight:500;color:var(--text-secondary);background:transparent;border:0;border-radius:0;padding:0;cursor:pointer}
 .report .unified-header .chart-share-button{margin-left:auto;white-space:nowrap;flex:none;padding:6px 8px;border:1px solid var(--border);background:transparent;color:var(--text-muted)}
 .report .unified-header :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.flat-theme .report .report-heading{padding:16px 20px 10px}
@@ -28,8 +25,6 @@ aside .column-list .filter-group{font-size:11px}
 @media(max-width:900px){.report .view-nav{gap:12px}.report .unified-header{overflow-x:auto}.report .unified-header .chart-controls{overflow:visible;flex-shrink:0}}
 @media(max-width:700px){body.flat-theme aside .sidebar-topbar{margin-top:0;height:40px}.report .unified-header{padding:0 10px}.report .view-nav{min-height:48px}body.flat-theme .report .report-heading{padding:14px}}
 .report .table-year-range{display:flex;align-items:center;gap:8px;padding-left:20px;border-left:1px solid var(--border)}
-.report .table-year-range label{display:flex;flex-direction:column;font-size:10px;color:var(--text-muted)}
-.report .table-year-range select{font-family:inherit;font-weight:500;font-size:12px;color:var(--text-secondary);background:transparent;border:0;cursor:pointer}
 .report .unified-header .table-year-range + .chart-share-button{margin-left:auto}
 
 /* Header colors follow the active report theme, including Mike Mode. */
@@ -53,9 +48,10 @@ body.dark-theme .report .unified-header{
 .report .unified-header .view-nav a:hover,.report .unified-header .view-nav a[aria-current=page]{color:var(--header-text)}
 .report .unified-header .chart-controls,.report .unified-header .table-year-range{border-left-color:var(--header-border);background:transparent}
 .report .unified-header .chart-controls label:not(:has(#chart-view)),.report .unified-header .table-year-range label{
-  position:relative;align-items:flex-start;gap:0;padding:0;color:var(--header-muted);line-height:12px;
+  position:relative;display:flex;flex:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;height:30px;padding:0;white-space:nowrap;font-size:10px;color:var(--header-muted);line-height:12px;
 }
-.report .unified-header select{
+.report .unified-header :is(.chart-controls,.table-year-range) label:not(:has(#chart-view))[hidden]{display:none}
+.report .unified-header :is(.chart-controls,.table-year-range) select{
   appearance:none;-webkit-appearance:none;display:block;margin:0;padding:0 14px 0 0;
   border:0;border-radius:0;background:transparent;color:var(--header-value);
   font-family:inherit;font-size:12px;font-weight:500;line-height:18px;text-align:left;text-indent:0;cursor:pointer;
