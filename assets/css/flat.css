@@ -11,3 +11,9 @@ body.flat-theme .comparison-chart,body.flat-theme .growth-chart{padding-top:20px
 body.flat-theme .growth-table-wrap{border-radius:0}
 body.dark-theme.flat-theme aside{border-right-color:var(--tone-2b3743)}
 body.dark-theme.flat-theme .chart-controls,body.dark-theme.flat-theme .chart-card{border-color:var(--tone-2b3743)}
+
+/* The table comparison is a floating inspector in divider mode, so it never shifts the table. */
+body.flat-theme main.year-comparison-open{grid-template-columns:240px minmax(0,1fr);position:relative}
+body.flat-theme .year-comparison-panel{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(380px,calc(100vw - 240px));margin:0;border-left:1px solid var(--border);border-radius:0;box-shadow:-10px 0 28px var(--tone-20344b1c);overflow-y:auto}
+body.dark-theme.flat-theme .year-comparison-panel{border-left-color:var(--tone-2b3743);box-shadow:-10px 0 28px var(--tone-0006)}
+@media(max-width:700px){body.flat-theme .year-comparison-panel{width:100%}}
