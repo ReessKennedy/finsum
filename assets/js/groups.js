@@ -69,11 +69,13 @@ function setupThemeSettings() {
   topbar.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
-  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-layout"><option value="cards">Cards</option><option value="flat">Divider</option></select></label><label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label>';
+  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-layout"><option value="cards">Cards</option><option value="flat">Divider</option></select></label><label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label><button type="button" class="copy-report-link">Copy link</button>';
   document.body.append(dialog);
   const layoutChoice = dialog.querySelector('#theme-layout');
   const colorChoice = dialog.querySelector('#theme-color');
   const close = dialog.querySelector('.theme-close');
+  const copyLink = dialog.querySelector('.copy-report-link');
+  copyLink.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); copyLink.textContent = 'Copied!'; setTimeout(() => copyLink.textContent = 'Copy link', 1800); } catch { copyLink.textContent = 'Copy from address bar'; setTimeout(() => copyLink.textContent = 'Copy link', 2500); } });
   const savedValue = localStorage.getItem('yearly-performance-theme');
   const savedLayout = localStorage.getItem('yearly-performance-layout') || (savedValue === 'flat' ? 'flat' : 'cards');
   const savedColor = localStorage.getItem('yearly-performance-color') || (savedValue === 'dark' ? 'dark' : 'light');

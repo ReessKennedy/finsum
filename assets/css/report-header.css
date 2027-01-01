@@ -22,6 +22,7 @@ body.flat-theme aside .sidebar-topbar{height:52px;margin-top:-22px;margin-bottom
 aside .sidebar-logo img{width:82px;height:auto}
 aside .theme-settings-button{padding:3px;display:inline-flex;align-items:center;justify-content:center}
 aside .theme-settings-button svg{width:16px;height:16px}
+.copy-report-link{display:block;width:100%;margin-top:18px;text-align:center}
 body.dark-theme{--settings-icon:var(--tone-718392);--settings-icon-hover:var(--tone-dbe8f2)}
 body .report :is(.info-button,.chart-info-button){color:var(--settings-icon)}
 body .report :is(.info-button,.chart-info-button):is(:hover,:focus-visible){color:var(--settings-icon-hover)}

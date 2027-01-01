@@ -29,8 +29,6 @@
    }
    header.append(range);
  }
- const copy=document.createElement('button');copy.type='button';copy.className='chart-share-button';copy.textContent='Copy link';
- if(table){copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='Copied!';setTimeout(()=>copy.textContent='Copy link',1800);}catch{copy.textContent='Copy from address bar';}});header.append(copy);}
  window.wrapReportSelects=()=>{
    header.querySelectorAll('label select:not(#chart-view)').forEach(select=>{
      if(select.parentElement.classList.contains('report-select-wrap'))return;
