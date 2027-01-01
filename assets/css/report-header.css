@@ -72,9 +72,9 @@ body.dark-theme .report .unified-header{
 .report .unified-header .chart-share-button:hover{background:var(--header-surface);color:var(--header-text)}
 
 /* Shared report insets: adjust here to move titles and content together. */
-.report{--report-inline-padding:26px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface)}
+.report{--report-inline-padding:26px;--report-left-padding:var(--report-inline-padding);--report-card-border:1px;--table-header-background:var(--surface);--header-muted:var(--text-muted)}
 body.flat-theme .report{--report-card-border:0px}
-body.dark-theme .report{--table-header-background:var(--tone-182029)}
+body.dark-theme .report{--table-header-background:var(--tone-182029);--header-muted:var(--tone-91a3b4)}
 body .report>.report-body>.table-wrap>table thead th{background:var(--table-header-background);border-top:0}
 .report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body{padding:0 var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
