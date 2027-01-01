@@ -53,21 +53,27 @@ function renderComparison(selected){
  $('charts').append(chart);
 }
 function renderGrowth(selected,filtered,start,end){
- const width=900,height=340,left=58,right=18,top=26,bottom=38,plotW=width-left-right,plotH=height-top-bottom;
+ const width=900,height=340,right=18,top=26,bottom=38,plotH=height-top-bottom;
  const colors=Array.from({length:8},(_,index)=>`var(--growth-series-${index+1})`);
  const series=selected.map((key,index)=>{let amount=100,started=false;const points=[];for(const row of filtered){const value=row[key];if(typeof value!=='number'||!Number.isFinite(value)){if(started)points.push(null);started=false;continue;}if(!started){amount=100;started=true;}amount*=1+value/100;points.push({year:Number(row.title),amount});}return {key,name:names[key]||key.replaceAll('_',' '),points,color:colors[index%colors.length]};});
  const all=series.flatMap(item=>item.points.filter(Boolean).map(point=>point.amount));
  if(!all.length){$('message').textContent='No complete data is available for the selected period.';return;}
  const max=Math.max(100,...all),min=Math.min(0,...all),range=max-min||1;
- const x=year=>left+(year-start)/(end-start||1)*plotW, y=amount=>top+(max-amount)/range*plotH;
+
  const card=document.createElement('article');card.className='growth-chart';card.setAttribute('aria-label',`Growth of $100 from ${start} to ${end}`);
  const heading=document.createElement('h3');heading.textContent=`Growth of $100 · ${start}–${end}`;card.append(heading);
  const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}card.append(legend);
  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected metrics from ${start} to ${end}`});
+ // Measure the actual SVG labels before sizing the plot gutter; large dollar
+ // amounts must stay inside the same content inset as the heading and legend.
+ card.append(svg);$('charts').append(card);
+ const axisLabels=[max,100,min].map(amount=>{const label=el('text',{class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);return label;});
+ const left=Math.max(58,...axisLabels.map(label=>Math.ceil(label.getComputedTextLength())+8)),plotW=width-left-right;
+ axisLabels.forEach(label=>label.remove());
+ const x=year=>left+(year-start)/(end-start||1)*plotW, y=amount=>top+(max-amount)/range*plotH;
  for(const amount of [max,100,min]){const pos=y(amount);const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:amount===100?'var(--chart-axis)':'var(--chart-grid)','stroke-width':amount===100?1.2:1});svg.append(line);const label=el('text',{x:left-8,y:Math.max(12,Math.min(height-bottom+4,pos+4)),'text-anchor':'end',class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);}
  const tickCount=Math.min(6,end-start+1),tickStep=(end-start)/Math.max(1,tickCount-1);for(let i=0;i<tickCount;i++){const year=Math.round(start+i*tickStep),label=el('text',{x:x(year),y:height-8,'text-anchor':i===0?'start':i===tickCount-1?'end':'middle',class:'axis-label'});label.textContent=year;svg.append(label);}
  for(const item of series){const segments=[];let segment=[];for(const point of item.points){if(point)segment.push(point);else if(segment.length){segments.push(segment);segment=[];}}if(segment.length)segments.push(segment);for(const segment of segments){const d=segment.map((point,index)=>`${index?'L':'M'}${x(point.year)},${y(point.amount)}`).join(' ');svg.append(el('path',{d,fill:'none',stroke:item.color,'stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'}));for(const point of segment){const circle=el('circle',{cx:x(point.year),cy:y(point.amount),r:3,fill:item.color,tabindex:'0','aria-label':`${item.name}, ${point.year}: $${format(point.amount)}`});bindTooltip(circle,`${item.name} · ${point.year}: $${format(point.amount)}`,'positive');svg.append(circle);}}}
- card.append(svg);$('charts').append(card);
  const summary=document.createElement('section');summary.className='growth-summary';const summaryHeading=document.createElement('h4');summaryHeading.className='growth-summary-title';summaryHeading.textContent='Growth summary';summary.append(summaryHeading);const tableWrap=document.createElement('div');tableWrap.className='growth-table-wrap';const table=document.createElement('table');table.className='growth-table';table.innerHTML='<thead><tr><th scope="col">Metric</th><th scope="col">Initial investment</th><th scope="col">Start year</th><th scope="col">End year</th><th scope="col">Value at end</th><th scope="col">Annualized return</th></tr></thead>';
  const body=document.createElement('tbody');for(const item of series){const firstIndex=item.points.findIndex(Boolean),firstPoint=firstIndex<0?null:item.points[firstIndex],endPoint=[...item.points].reverse().find(point=>point&&point.year===end),actualStart=firstPoint?.year??null,complete=actualStart!==null&&item.points.slice(firstIndex).every(Boolean)&&endPoint?.year===end,annualized=complete&&endPoint.amount>0?Math.pow(endPoint.amount/100,1/(end-actualStart+1))-1:null;const row=document.createElement('tr');const values=[item.name,'$100',actualStart===null?'—':String(actualStart),String(end),endPoint?`$${format(endPoint.amount)}`:'—',annualized===null?'—':`${annualized>0?'+':''}${format(annualized*100)}%`];for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}body.append(row);}table.append(body);tableWrap.append(table);summary.append(tableWrap);$('charts').append(summary);
 }
