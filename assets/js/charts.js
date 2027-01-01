@@ -8,6 +8,7 @@ const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jone
 function setupChartColumns(){const controls=document.querySelector('.chart-controls');if(!controls||document.getElementById('chart-columns'))return;const label=document.createElement('label');label.id='chart-columns-label';label.textContent='Per row ';const select=document.createElement('select');select.id='chart-columns';for(const value of [1,2,3,4]){const option=document.createElement('option');option.value=value;option.textContent=value;if(value===2)option.selected=true;select.append(option);}label.append(select);controls.append(label);}
 const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
 setupChartColumns();
+wrapReportSelects();
 const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='chart-share-button';shareButton.textContent='Copy link';shareButton.title='Copy a link to this chart view';
 shareButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);shareButton.textContent='Copied!';setTimeout(()=>shareButton.textContent='Copy link',1800);}catch{shareButton.textContent='Copy from address bar';setTimeout(()=>shareButton.textContent='Copy link',2500);}});
 document.querySelector('.unified-header').append(shareButton);
