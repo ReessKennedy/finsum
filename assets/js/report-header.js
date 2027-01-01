@@ -14,7 +14,12 @@
    nav.append(a);
  }
  header.append(nav);
- const controls=document.querySelector('.chart-controls');if(controls){header.append(controls);}
+ const controls=document.querySelector('.chart-controls');if(controls){
+   const from=controls.querySelector('#from-year')?.closest('label');
+   const to=controls.querySelector('#to-year')?.closest('label');
+   if(from&&to){const pair=document.createElement('div');pair.className='chart-year-range';from.before(pair);pair.append(from,to);}
+   header.append(controls);
+ }
  if(table){
    const range=document.createElement('div');range.className='table-year-range';
    for(const [id,label] of [['table-from','From'],['table-to','To']]){

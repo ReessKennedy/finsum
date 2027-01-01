@@ -5,7 +5,9 @@
 .report .view-nav a:hover,.report .view-nav a[aria-current=page]{color:var(--text-primary)}
 .report .view-nav a[aria-current=page]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}
 .report .view-nav svg{width:16px;height:16px;flex:none}
-.report .unified-header .chart-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;padding:6px 0 6px 20px;margin:0;border:0;border-left:1px solid var(--border);background:transparent}
+.report .unified-header .chart-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-width:0;padding:6px 0 6px 20px;margin:0;border:0;border-left:1px solid var(--border);background:transparent}
+.report .unified-header .chart-year-range{display:flex;align-items:center;gap:8px}
+.report .unified-header .chart-year-range:not(:has(> label:not([hidden]))){display:none}
 .report .chart-controls label:has(#chart-view){display:none}
 .report .unified-header .chart-share-button{margin-left:auto;white-space:nowrap;flex:none;padding:6px 8px;border:1px solid var(--border);background:transparent;color:var(--text-muted)}
 .report .unified-header :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
