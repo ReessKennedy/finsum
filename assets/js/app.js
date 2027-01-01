@@ -65,6 +65,7 @@ function render() {
 function closeYearComparison() { selectedYear = null; $('year-comparison-panel').hidden = true; document.querySelector('main').classList.remove('year-comparison-open'); document.querySelectorAll('.table-data-row[aria-pressed="true"]').forEach(row => row.setAttribute('aria-pressed', 'false')); }
 function openYearComparison(year) { selectedYear = year; $('year-comparison-panel').hidden = false; document.querySelector('main').classList.add('year-comparison-open'); document.querySelectorAll('.table-data-row').forEach(row => row.setAttribute('aria-pressed', String(row.getAttribute('aria-label') === `Compare metrics in ${year}`))); renderYearComparison(year); }
 function renderYearComparison(year) {
+  alignYearComparison();
   const row = rows.find(item => Number(item.title) === year), selected = keys.filter(key => visible.has(key)); if (!row) return;
   $('year-comparison-summary').textContent = `${year} · ${selected.length} selected ${selected.length === 1 ? 'metric' : 'metrics'}`;
   const container = $('year-comparison-chart'); container.replaceChildren();
@@ -83,6 +84,13 @@ function scheduleSave() {
 $('close-dialog').addEventListener('click', () => $('metric-dialog').close());
 $('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
 $('close-year-comparison').addEventListener('click', closeYearComparison);
+function alignYearComparison() {
+  const top = Math.max(0, document.querySelector('.report-body').getBoundingClientRect().top);
+  $('year-comparison-panel').style.setProperty('--comparison-table-top', `${top}px`);
+}
+new ResizeObserver(alignYearComparison).observe(document.querySelector('.unified-header'));
+window.addEventListener('resize', alignYearComparison);
+window.addEventListener('scroll', alignYearComparison, {passive:true});
 $('table-body').addEventListener('click', event => { const row = event.target.closest('.table-data-row'); if (row) openYearComparison(Number(row.dataset.year)); });
 $('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
 (async () => { try {
