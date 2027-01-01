@@ -73,10 +73,11 @@ body.dark-theme .report .unified-header{
 
 /* Report identity and tools share one responsive header. */
 .report{--report-inline-padding:8px;--table-header-background:var(--surface)}
+.report:has(>.report-body){--report-left-padding:12px}
 body.dark-theme .report{--table-header-background:var(--tone-182029)}
 body .report>.report-body>.table-wrap>table thead th{background:var(--table-header-background);border-top:0}
-.report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding)}
-.report>.report-body{padding:0 var(--report-inline-padding)}
+.report .unified-header{position:relative;gap:12px;min-height:64px;padding:8px var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
+.report>.report-body{padding:0 var(--report-inline-padding);padding-left:var(--report-left-padding,var(--report-inline-padding))}
 .report>.report-body>.table-wrap>table :is(th,td):first-child{padding-left:0}
 .report .unified-header .report-heading{padding:0;margin:0;flex:1 1 26%;min-width:220px;display:block}
 body .report .unified-header .report-heading{padding:0}
