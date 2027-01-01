@@ -28,16 +28,16 @@ function updateSelectAll() {
 function updateReportHeading(view, count, start, end, year) {
   const titles = {table:'Table view', timeline:'Timeline', comparison:'Comparison', growth:'Growth of $100', heatmap:'Heatmap'};
   const title = titles[view];
-  const measureText = `${count} ${count === 1 ? 'measure' : 'measures'} selected`;
+  const measureText = `${count} ${count === 1 ? 'measure' : 'measures'} analyzed`;
   let period;
-  if (view === 'comparison') period = `year ${year}`;
+  if (view === 'comparison') period = `in ${year}`;
   else if (start > end) period = 'Choose a valid year range';
   else {
     const years = end - start + 1;
-    period = `${years} ${years === 1 ? 'year' : 'years'} (${start}–${end})`;
+    period = `over ${years} ${years === 1 ? 'year' : 'years'}`;
   }
   document.querySelector('.report-heading .title-main').textContent = title;
-  document.getElementById('view-description').textContent = `${measureText} · ${period}`;
+  document.getElementById('view-description').textContent = start > end && view !== 'comparison' ? period : `${measureText} ${period}`;
   document.title = `${title} — Key Economic Measures`;
 }
 
