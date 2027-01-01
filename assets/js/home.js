@@ -12,3 +12,20 @@ function updateLocalClock() {
 
 updateLocalClock();
 setInterval(updateLocalClock, 1000);
+
+setupSharedThemeSettings({topbarSelector: '.home-topbar', heading: 'Homepage appearance'});
+
+async function inlineHeroChart() {
+  const figure = document.querySelector('.hero-chart');
+  const image = figure?.querySelector('img');
+  if (!figure || !image) return;
+  try {
+    const response = await fetch(image.src);
+    if (!response.ok) return;
+    figure.innerHTML = await response.text();
+  } catch {
+    // Keep the image fallback when the chart cannot be inlined.
+  }
+}
+
+inlineHeroChart();

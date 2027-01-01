@@ -2,19 +2,19 @@
   <title id="title">A long-term perspective, 1921–2026</title>
   <desc id="desc">An illustrative stock chart draws from left to right through rises and declines. This is not historical market data.</desc>
   <style>
-    text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#718296}
-    .grid{stroke:#e9eef2;stroke-width:1}
-    .line{fill:none;stroke:#27946f;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4s linear forwards}
+    text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--home-chart-label,#718296)}
+    .grid{stroke:var(--home-chart-grid,#e9eef2);stroke-width:1}
+    .line{fill:none;stroke:var(--home-chart-line,#27946f);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4s linear forwards}
     .area{opacity:0;animation:shade 1s ease 4s forwards}
     @keyframes draw{to{stroke-dashoffset:0}}
     @keyframes shade{to{opacity:1}}
     @media(prefers-reduced-motion:reduce){.line,.edge-end{animation:none!important;stroke-dashoffset:0!important}.area{animation:none;opacity:1}}
   </style>
-  <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#27946f" stop-opacity=".13"/><stop offset="1" stop-color="#27946f" stop-opacity="0"/></linearGradient></defs>
+  <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--home-chart-line,#27946f)" stop-opacity=".13"/><stop offset="1" stop-color="var(--home-chart-line,#27946f)" stop-opacity="0"/></linearGradient></defs>
   <g class="grid"><path d="M0 25H1080M0 75H1080M0 125H1080M0 175H1080M0 225H1080M0 300H1080"/><path d="M0 0V300M216 0V300M432 0V300M648 0V300M864 0V300M1080 0V300"/></g>
   <path class="area" fill="url(#fill)" d="M0 240L20 234L40 230 60 232 80 221 100 214 120 226 140 238 160 243 180 231 200 236 220 224 240 228 260 218 280 223 300 211 320 215 340 202 360 195 380 202 400 186 420 193 440 179 460 184 480 176 500 184 520 169 540 178 560 160 580 165 600 151 620 144 640 152 660 131 680 139 700 120 720 130 740 107 760 91 780 112 800 106 820 124 840 96 860 78 880 103 900 120 920 84 940 73 960 61 980 80 1000 54 1020 65 1040 34 1060 20L1080 5V300H0Z"/>
   <path class="line" pathLength="1" d="M0 240L20 234L40 230 60 232 80 221 100 214 120 226 140 238 160 243 180 231 200 236 220 224 240 228 260 218 280 223 300 211 320 215 340 202 360 195 380 202 400 186 420 193 440 179 460 184 480 176 500 184 520 169 540 178 560 160 580 165 600 151 620 144 640 152 660 131 680 139 700 120 720 130 740 107 760 91 780 112 800 106 820 124 840 96 860 78 880 103 900 120 920 84 940 73 960 61 980 80 1000 54 1020 65 1040 34 1060 20L1080 5"/>
-  <g fill="none" stroke="#27946f" stroke-width="3" stroke-linecap="round">
+  <g fill="none" stroke="var(--home-chart-line,#27946f)" stroke-width="3" stroke-linecap="round">
     <path d="M0 240 L20 234"/>
     <path d="M1060 20 L1080 5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:draw 0.15s linear 3.9s forwards" class="edge-end"/>
   </g>
