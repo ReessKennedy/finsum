@@ -93,7 +93,7 @@ body .report .unified-header .report-heading{padding:0}
 .report .header-options{flex:none}
 .report .header-options>summary{display:none;cursor:pointer;font-size:12px;color:var(--header-value);padding:8px;border:1px solid var(--header-border);border-radius:5px;list-style:none}
 .report .header-options>summary::-webkit-details-marker{display:none}
-.report .header-options>summary::after{content:'⌄';margin-left:8px}
+.report .header-options>summary::after{content:'';display:inline-block;margin-left:8px;width:5px;height:5px;border-right:1.5px solid var(--header-muted);border-bottom:1.5px solid var(--header-muted);transform:translateY(-2px) rotate(45deg);pointer-events:none}
 .report .header-options-panel{display:flex;align-items:center;gap:16px}
 .report .header-options-panel .advanced-controls[hidden]{display:none}
 .report .timeline-header .header-tools{flex:1 1 0;flex-wrap:wrap;gap:12px}
