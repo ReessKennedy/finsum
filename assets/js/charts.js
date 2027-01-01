@@ -62,7 +62,7 @@ function renderGrowth(selected,filtered,start,end){
  const max=Math.max(100,...all),min=Math.min(0,...all),range=max-min||1;
 
  const card=document.createElement('article');card.className='growth-chart';card.setAttribute('aria-label',`Growth of $100 from ${start} to ${end}`);
- const years=end-start+1,overview=document.createElement('section');overview.className='growth-overview';overview.innerHTML=`<h2>Growth of <span class="growth-overview-value">$100</span> over <span class="growth-overview-value">${years} years</span> <span class="growth-overview-range">(${start}–${end})</span> across <span class="growth-overview-value">${selected.length} metrics</span></h2>`;
+ const years=end-start+1,overview=document.createElement('section');overview.className='growth-overview';overview.innerHTML=`<h2>Growth of <span class="growth-overview-value">$100</span> over <span class="growth-overview-value">${years} yrs</span> <span class="growth-overview-range">(${start}–${end})</span> across <span class="growth-overview-value">${selected.length} metrics</span></h2>`;
  const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}
  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected metrics from ${start} to ${end}`});
  // Measure the actual SVG labels before sizing the plot gutter; large dollar
