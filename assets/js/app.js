@@ -48,8 +48,7 @@ function render() {
   if (selectedYear !== null && !filteredRows.some(row => Number(row.title) === selectedYear)) closeYearComparison();
   const fragment = document.createDocumentFragment();
   for (const row of filteredRows) {
-    const tr = document.createElement('tr'); tr.className = 'table-data-row'; tr.tabIndex = 0; tr.setAttribute('aria-label', `Compare metrics in ${row.title}`); tr.setAttribute('aria-pressed', String(Number(row.title) === selectedYear));
-    tr.addEventListener('click', () => openYearComparison(Number(row.title)));
+    const tr = document.createElement('tr'); tr.className = 'table-data-row'; tr.dataset.year = row.title; tr.tabIndex = 0; tr.setAttribute('aria-label', `Compare metrics in ${row.title}`); tr.setAttribute('aria-pressed', String(Number(row.title) === selectedYear));
     tr.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openYearComparison(Number(row.title)); } });
     const year = document.createElement('td'); year.textContent = row.title; tr.append(year);
     for (const key of selected) {
@@ -84,6 +83,7 @@ function scheduleSave() {
 $('close-dialog').addEventListener('click', () => $('metric-dialog').close());
 $('metric-dialog').addEventListener('click', event => { if (event.target === $('metric-dialog')) $('metric-dialog').close(); });
 $('close-year-comparison').addEventListener('click', closeYearComparison);
+$('table-body').addEventListener('click', event => { const row = event.target.closest('.table-data-row'); if (row) openYearComparison(Number(row.dataset.year)); });
 $('select-all').addEventListener('change', event => { visible = event.target.checked ? new Set(keys) : new Set(); render(); scheduleSave(); });
 (async () => { try {
   const response = await fetch('../../../data/yearly-data.json', {cache:'no-store'}); if (!response.ok) throw new Error('Could not load yearly-data.json.');
