@@ -5,7 +5,7 @@ const metricGroups = [
   ['Small Cap', ['russell_2000']],
   ['U.S. Sectors', ['us_energy_equities', 'us_technology', 'us_healthcare', 'us_financials', 'us_materials', 'us_communication_services', 'us_consumer_discretionary', 'us_consumer_staples', 'us_utilities', 'us_industrials']],
   ['International Indices', ['msci_eafe']],
-  ['Rates', ['us_10_year_treasury']],
+  ['Rates', ['us_10_year_treasury', 'bloomberg_us_aggregate', 'us_3_month_treasury_bill']],
   ['Real Estate', ['us_reits']],
   ['Commodities', ['Gold', 'copper', 'silver', 'wti_crude', 'henry_hub_gas']],
   ['Currencies', ['dxy']],
