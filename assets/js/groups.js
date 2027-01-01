@@ -28,7 +28,7 @@ function updateSelectAll() {
 function updateReportHeading(view, count, start, end, year) {
   const titles = {table:'Table view', timeline:'Timeline', comparison:'Comparison', growth:'Growth of $100', heatmap:'Heatmap'};
   const title = titles[view];
-  const measureText = `${count} ${count === 1 ? 'measure' : 'measures'} analyzed`;
+  const measureText = `${count} ${count === 1 ? 'metric' : 'metrics'} analyzed`;
   let period;
   if (view === 'comparison') period = `in ${year}`;
   else if (start > end) period = 'Choose a valid year range';
