@@ -65,12 +65,8 @@ function renderGrowth(selected,filtered,start,end){
  const years=end-start+1,overview=document.createElement('section');overview.className='growth-overview';overview.innerHTML=`<h2>Growth of <span class="growth-overview-value">$100</span> over <span class="growth-overview-value">${years} yrs</span> <span class="growth-overview-range">(${start}–${end})</span> for <span class="growth-overview-value">${selected.length} metrics</span></h2>`;
  const legend=document.createElement('div');legend.className='growth-legend';for(const item of series){const entry=document.createElement('span');entry.innerHTML=`<i style="background:${item.color}"></i>${item.name}`;legend.append(entry);}
  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`Hypothetical growth of $100 for selected metrics from ${start} to ${end}`});
- // Measure the actual SVG labels before sizing the plot gutter; large dollar
- // amounts must stay inside the same content inset as the heading and legend.
  card.append(svg,legend);$('charts').append(overview,card);
- const axisLabels=[max,100,min].map(amount=>{const label=el('text',{class:'axis-label'});label.textContent=`$${format(amount)}`;svg.append(label);return label;});
- const left=Math.max(58,...axisLabels.map(label=>Math.ceil(label.getComputedTextLength())+8)),plotW=width-left-right;
- axisLabels.forEach(label=>label.remove());
+ const left=0,plotW=width-left-right;
  legend.style.marginLeft=`${left/width*100}%`;
  const x=year=>left+(year-start)/(end-start||1)*plotW, y=amount=>top+(max-amount)/range*plotH;
  for(const amount of [...new Set([max,100])]){const pos=y(amount);const line=el('line',{x1:left,y1:pos,x2:width-right,y2:pos,stroke:amount===100?'var(--chart-axis)':'var(--chart-grid)','stroke-width':amount===100?1.2:1});svg.append(line);}
