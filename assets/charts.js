@@ -3,7 +3,6 @@ document.title='Key Economic Measures (1921-Present)';
 document.querySelector('.report-heading h2').innerHTML='<span class="title-main">Key Economic Measures</span> <span class="title-period">(1921-Present)</span>';
 setupThemeSettings();
 setupChartInfo();
-const heatmapOption=document.createElement('option');heatmapOption.value='heatmap';heatmapOption.textContent='Annual percentage heatmap';document.getElementById('chart-view').append(heatmapOption);
 const heatmapHelp=document.createElement('p');heatmapHelp.textContent='The heatmap compares selected measures across years. Green indicates positive percentages, red negative percentages, and a neutral cell means zero. Hatched cells mean missing data. Color intensity uses the same scale for every measure and saturates at ±50% to keep outliers from washing out the rest. Hover, focus, or tap a cell for its exact percentage. These are the exported measures and may use different return conventions.';document.getElementById('chart-info-dialog').append(heatmapHelp);
 const names={s_and_p:'S&P 500',nasdaq:'Nasdaq',russell_2000:'Russ 2000',dow_jones:'Dow Jones',ft_wilshire_5000:'WSHIRE 5000',msci_eafe:'MSCI EAFE',us_10_year_treasury:'US 10-year',btc:'Bitcoin',Gold:'Gold',dxy:'DXY',us_reits:'US REITs',eth:'Ethereum',xrp:'XRP',copper:'Copper',silver:'Silver',wti_crude:'WTI Crude',henry_hub_gas:'Henry Hub Gas',us_energy_equities:'Energy Equities',us_technology:'Technology',us_healthcare:'Healthcare',us_financials:'Financials',us_materials:'Materials',us_communication_services:'Communication',us_consumer_discretionary:'Cons Dis',us_consumer_staples:'Cons Staples',us_utilities:'Utilities',us_industrials:'Industrials'};
 function setupChartColumns(){const controls=document.querySelector('.chart-controls');if(!controls||document.getElementById('chart-columns'))return;const label=document.createElement('label');label.id='chart-columns-label';label.textContent='Charts per row ';const select=document.createElement('select');select.id='chart-columns';for(const value of [1,2,3,4]){const option=document.createElement('option');option.value=value;option.textContent=value;if(value===2)option.selected=true;select.append(option);}label.append(select);controls.append(label);}
@@ -11,7 +10,7 @@ const $=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
 setupChartColumns();
 const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='chart-share-button';shareButton.textContent='Copy link';shareButton.title='Copy a link to this chart view';
 shareButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);shareButton.textContent='Copied!';setTimeout(()=>shareButton.textContent='Copy link',1800);}catch{shareButton.textContent='Copy from address bar';setTimeout(()=>shareButton.textContent='Copy link',2500);}});
-document.querySelector('.chart-controls').append(shareButton);
+document.querySelector('.unified-header').append(shareButton);
 let rows=[], keys=[], visible=new Set();
 const format=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 const tooltip=document.createElement('div');tooltip.className='chart-tooltip';tooltip.hidden=true;document.body.append(tooltip);
@@ -98,6 +97,8 @@ function render(){
  document.querySelectorAll('.timeline-control').forEach(node=>node.hidden=comparison||((growth||heatmap)&&!node.classList.contains('growth-control')));
  document.querySelectorAll('.comparison-control').forEach(node=>node.hidden=!comparison);
  $('chart-columns-label').hidden=comparison||growth||heatmap;
+ document.querySelectorAll('[data-report-view]').forEach(link=>{if(link.dataset.reportView===view)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+ document.getElementById('view-description').textContent=({timeline:'Percentage timeline · Annual returns by metric',comparison:'Comparison · Annual returns across metrics',growth:'Growth of $100 · Compounded annual returns',heatmap:'Heat maps · Annual returns at a glance'})[view];
  $('charts').classList.toggle('heatmap-mode',heatmap);
  $('charts').classList.toggle('comparison-mode',comparison);
  $('charts').classList.toggle('growth-mode',growth);

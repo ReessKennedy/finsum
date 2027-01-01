@@ -42,7 +42,7 @@ function render() {
   for (const key of [null, ...selected]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = key === null ? 'Year' : (shortNames[key] || names[key] || key.replaceAll('_', ' ')); if (key) { const button = document.createElement('button'); button.type = 'button'; button.className = 'info-button'; button.setAttribute('aria-label', `About ${names[key] || key}`); button.textContent = 'ⓘ'; button.addEventListener('click', () => { $('metric-title').textContent = names[key] || key.replaceAll('_', ' '); $('metric-description').textContent = descriptions[key] || 'No description is available for this metric yet.'; $('metric-dialog').showModal(); }); th.append(' ', button); } header.append(th); }
   $('table-head').replaceChildren(header);
   const fragment = document.createDocumentFragment();
-  for (const row of rows) {
+  for (const row of rows.filter(row => Number(row.title) >= Number($('table-from')?.value || 0) && Number(row.title) <= Number($('table-to')?.value || Infinity))) {
     const tr = document.createElement('tr'), year = document.createElement('td'); year.textContent = row.title; tr.append(year);
     for (const key of selected) {
       const td = document.createElement('td'), val = row[key];
@@ -68,5 +68,16 @@ $('select-all').addEventListener('change', event => { visible = event.target.che
   keys = [...new Set(rows.flatMap(row => Object.keys(row).filter(k => k !== 'title')))];
   visible = new Set(keys);
   try { const saved = reportSettings.get('visibleColumns'); if (Array.isArray(saved)) visible = new Set(saved.filter(k => keys.includes(k))); } catch { $('save-status').textContent = 'Could not load saved settings.'; }
+  const params = new URLSearchParams(location.search);
+  const years = rows.map(row => String(row.title)).sort();
+  for (const [id, param, fallback] of [['table-from','from',years[0]],['table-to','to',years.at(-1)]]) {
+    const select = $(id); if (!select) continue;
+    for (const year of years) select.add(new Option(year, year));
+    select.value = years.includes(params.get(param)) ? params.get(param) : fallback;
+    select.addEventListener('change', () => {
+      if ($('table-from').value > $('table-to').value) $(id === 'table-from' ? 'table-to' : 'table-from').value = select.value;
+      const url = new URL(location.href); url.searchParams.set('from',$('table-from').value); url.searchParams.set('to',$('table-to').value); history.replaceState(null,'',url); render();
+    });
+  }
   render();
 } catch (error) { $('message').textContent = `Unable to load report: ${error.message}`; } })();
