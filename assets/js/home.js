@@ -13,7 +13,7 @@ function updateLocalClock() {
 updateLocalClock();
 setInterval(updateLocalClock, 1000);
 
-setupSharedThemeSettings({topbarSelector: '.home-topbar', heading: 'Homepage appearance'});
+applyColorTheme(getSavedColorTheme());
 
 async function inlineHeroChart() {
   const figure = document.querySelector('.hero-chart');

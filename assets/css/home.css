@@ -22,7 +22,6 @@ body{background:var(--home-page-background);color:var(--home-text)}
 .report-card-kicker{color:var(--home-subtle)}
 .report-card h3{color:var(--home-card-title)}
 .report-card-link{color:var(--home-link)}
-.home-topbar-meta{display:flex;align-items:center;gap:8px}
 .theme-settings-button{border:0;background:transparent;color:var(--home-subtle);padding:3px 5px;line-height:1;cursor:pointer}
 .theme-settings-button svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .theme-settings-button:hover,.theme-settings-button:focus-visible{background:var(--home-control-hover);color:var(--home-link);outline:none}
