@@ -32,6 +32,7 @@ dialog::backdrop{background:#14263b88}
 .theme-choice{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;color:var(--home-muted)}.theme-choice select{border:1px solid var(--home-border);border-radius:5px;padding:6px 8px;background:var(--home-header-background);color:var(--home-text);font:inherit}
 .dark-theme .home-logo img{filter:brightness(0) invert(.88)}.mike-theme .home-logo img{filter:brightness(0) saturate(100%) invert(70%) sepia(90%) saturate(1156%) hue-rotate(359deg) brightness(103%)}
 .hero-chart svg text{fill:var(--home-chart-label)}.hero-chart svg .grid{stroke:var(--home-chart-grid)}.hero-chart svg .line,.hero-chart svg g[fill="none"]{stroke:var(--home-chart-line)}.hero-chart svg .area{fill:url(#fill)}
+.hero-chart svg{display:block;width:100%;height:100%}
 .report-card{position:relative;isolation:isolate;overflow:hidden}
 .report-card::before{content:"";position:absolute;inset:0;z-index:-1;background-position:center;background-size:100% 100%;background-repeat:no-repeat;opacity:.28;pointer-events:none}
 .report-card[href="reports/yearly/table/"]::before{background-image:url("../svg/report-table-v2.svg?v=3")}
