@@ -56,5 +56,5 @@ body.mike-theme{
 }
 
 /* The SVG is used as a mask so the logo takes the exact accent color. */
-body.mike-theme .sidebar-logo{background:var(--accent);-webkit-mask:url("../svg/finsum-logo.svg") center / contain no-repeat;mask:url("../svg/finsum-logo.svg") center / contain no-repeat}
+body.mike-theme .sidebar-logo{background:var(--accent);-webkit-mask:url("https://files.surgolink.com/?i=3cdfty") center / contain no-repeat;mask:url("https://files.surgolink.com/?i=3cdfty") center / contain no-repeat}
 body.mike-theme .sidebar-logo img{opacity:0}
