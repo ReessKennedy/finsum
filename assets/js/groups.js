@@ -69,7 +69,7 @@ function setupThemeSettings() {
   topbar.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
-  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-layout"><option value="flat">Divider</option><option value="cards">Cards</option></select></label><label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label><button type="button" class="copy-report-link">Copy link</button>';
+  dialog.innerHTML = '<div class="dialog-heading"><h2>Report appearance</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div><label class="theme-choice">Layout <select id="theme-layout"><option value="flat">Divider</option><option value="cards">Cards</option></select></label><label class="theme-choice">Color scheme <select id="theme-color"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label><button type="button" class="copy-report-link">Copy link</button>';
   document.body.append(dialog);
   const layoutChoice = dialog.querySelector('#theme-layout');
   const colorChoice = dialog.querySelector('#theme-color');
@@ -79,7 +79,7 @@ function setupThemeSettings() {
   const savedValue = localStorage.getItem('yearly-performance-theme');
   const savedLayout = localStorage.getItem('yearly-performance-layout') || 'flat';
   const savedColor = localStorage.getItem('yearly-performance-color') || (savedValue === 'dark' ? 'dark' : 'light');
-  const apply = (layout, color) => { link.disabled = layout !== 'flat'; darkLink.disabled = color !== 'dark' && color !== 'mike'; document.body.classList.toggle('flat-theme', layout === 'flat'); document.body.classList.toggle('dark-theme', color === 'dark' || color === 'mike'); document.body.classList.toggle('mike-theme', color === 'mike'); localStorage.setItem('yearly-performance-layout', layout); localStorage.setItem('yearly-performance-color', color); };
+  const apply = (layout, color) => { const effectiveColor = color === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : color; link.disabled = layout !== 'flat'; darkLink.disabled = effectiveColor !== 'dark' && effectiveColor !== 'mike'; document.body.classList.toggle('flat-theme', layout === 'flat'); document.body.classList.toggle('dark-theme', effectiveColor === 'dark' || effectiveColor === 'mike'); document.body.classList.toggle('mike-theme', effectiveColor === 'mike'); localStorage.setItem('yearly-performance-layout', layout); localStorage.setItem('yearly-performance-color', color); };
   layoutChoice.value = savedLayout;
   colorChoice.value = savedColor;
   apply(savedLayout, savedColor);
@@ -87,6 +87,7 @@ function setupThemeSettings() {
   close.addEventListener('click', () => dialog.close());
   layoutChoice.addEventListener('change', () => apply(layoutChoice.value, colorChoice.value));
   colorChoice.addEventListener('change', () => apply(layoutChoice.value, colorChoice.value));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (localStorage.getItem('yearly-performance-color') === 'auto') apply(layoutChoice.value, 'auto'); });
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
 

@@ -5,19 +5,23 @@ const colorThemeKey = 'yearly-performance-color';
 function getSavedColorTheme() {
   const legacy = localStorage.getItem('yearly-performance-theme');
   const saved = localStorage.getItem(colorThemeKey) || (legacy === 'dark' ? 'dark' : 'light');
-  return ['light', 'dark', 'mike'].includes(saved) ? saved : 'light';
+  return ['auto', 'light', 'dark', 'mike'].includes(saved) ? saved : 'light';
 }
 
 function applyColorTheme(color) {
-  const selected = ['light', 'dark', 'mike'].includes(color) ? color : 'light';
+  const selected = ['auto', 'light', 'dark', 'mike'].includes(color) ? color : 'light';
+  const effective = selected === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : selected;
   const darkLink = document.getElementById('dark-theme');
-  if (darkLink) darkLink.disabled = selected !== 'dark' && selected !== 'mike';
-  document.body.classList.toggle('dark-theme', selected === 'dark' || selected === 'mike');
+  if (darkLink) darkLink.disabled = effective !== 'dark' && effective !== 'mike';
+  document.body.classList.toggle('dark-theme', effective === 'dark' || effective === 'mike');
   document.body.classList.toggle('mike-theme', selected === 'mike');
   localStorage.setItem(colorThemeKey, selected);
-  window.dispatchEvent(new CustomEvent('finsum-theme-change', {detail: {color: selected}}));
+  window.dispatchEvent(new CustomEvent('finsum-theme-change', {detail: {color: effective, preference: selected}}));
   return selected;
 }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (getSavedColorTheme() === 'auto') applyColorTheme('auto');
+});
 
 function setupSharedThemeSettings({topbarSelector = '.sidebar-topbar', heading = 'Report appearance', includeLayout = false} = {}) {
   const topbar = document.querySelector(topbarSelector);
@@ -30,7 +34,7 @@ function setupSharedThemeSettings({topbarSelector = '.sidebar-topbar', heading =
   topbar.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
-  dialog.innerHTML = `<div class="dialog-heading"><h2>${heading}</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div>${includeLayout ? '<label class="theme-choice">Layout <select id="theme-layout"><option value="flat">Divider</option><option value="cards">Cards</option></select></label>' : ''}<label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label>`;
+  dialog.innerHTML = `<div class="dialog-heading"><h2>${heading}</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div>${includeLayout ? '<label class="theme-choice">Layout <select id="theme-layout"><option value="flat">Divider</option><option value="cards">Cards</option></select></label>' : ''}<label class="theme-choice">Color scheme <select id="theme-color"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label>`;
   document.body.append(dialog);
   const colorChoice = dialog.querySelector('#theme-color');
   const layoutChoice = dialog.querySelector('#theme-layout');
