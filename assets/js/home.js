@@ -14,6 +14,19 @@ updateLocalClock();
 setInterval(updateLocalClock, 1000);
 
 applyColorTheme(getSavedColorTheme());
+const themeCards = [...document.querySelectorAll('.theme-card')];
+function syncThemeCards() {
+  const selected = getSavedColorTheme();
+  for (const card of themeCards) {
+    card.setAttribute('aria-pressed', String(card.dataset.theme === selected));
+  }
+}
+for (const card of themeCards) card.addEventListener('click', () => {
+  applyColorTheme(card.dataset.theme);
+  syncThemeCards();
+});
+syncThemeCards();
+window.addEventListener('finsum-theme-change', syncThemeCards);
 
 async function inlineHeroChart() {
   const figure = document.querySelector('.hero-chart');
