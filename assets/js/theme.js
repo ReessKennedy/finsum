@@ -30,7 +30,7 @@ function setupSharedThemeSettings({topbarSelector = '.sidebar-topbar', heading =
   topbar.append(button);
   const dialog = document.createElement('dialog');
   dialog.id = 'theme-settings';
-  dialog.innerHTML = `<div class="dialog-heading"><h2>${heading}</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div>${includeLayout ? '<label class="theme-choice">Layout <select id="theme-layout"><option value="cards">Cards</option><option value="flat">Divider</option></select></label>' : ''}<label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label>`;
+  dialog.innerHTML = `<div class="dialog-heading"><h2>${heading}</h2><button type="button" class="theme-close" aria-label="Close appearance settings">×</button></div>${includeLayout ? '<label class="theme-choice">Layout <select id="theme-layout"><option value="flat">Divider</option><option value="cards">Cards</option></select></label>' : ''}<label class="theme-choice">Color scheme <select id="theme-color"><option value="light">Light</option><option value="dark">Dark</option><option value="mike">Mike Mode</option></select></label>`;
   document.body.append(dialog);
   const colorChoice = dialog.querySelector('#theme-color');
   const layoutChoice = dialog.querySelector('#theme-layout');
@@ -43,7 +43,7 @@ function setupSharedThemeSettings({topbarSelector = '.sidebar-topbar', heading =
     }
     applyColorTheme(colorChoice.value);
   };
-  if (layoutChoice) layoutChoice.value = localStorage.getItem('yearly-performance-layout') || 'cards';
+  if (layoutChoice) layoutChoice.value = localStorage.getItem('yearly-performance-layout') || 'flat';
   colorChoice.value = getSavedColorTheme();
   apply();
   button.addEventListener('click', () => dialog.showModal());
